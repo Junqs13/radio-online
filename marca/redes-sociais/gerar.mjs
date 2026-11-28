@@ -13,7 +13,8 @@ const req = createRequire(join(FRONT, 'package.json'));
 const { chromium } = createRequire(import.meta.url)('playwright');
 const SAIDA = resolve(process.argv[2] || join(AQUI, 'saida'));
 const TMP = join(SAIDA, '.html');
-mkdirSync(TMP, { recursive: true });
+// Importado por reels.mjs só para usar a marca: aí não gera nada
+const PRINCIPAL = !!process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 // ---------- Marca ----------
 const C = { palco: '#0B0A10', valvula: '#F4EDE0', sinal: '#E11D2E', neon: '#7C3AED' };
@@ -583,7 +584,106 @@ add(`${S4}/qua-02-post-1-especial-david-bowie.png`, 1080, 1350, especial('Hoje',
 add(`${S4}/qua-02-post-2-alternativo.png`, 1080, 1350, poster('Hoje, 17h às 19h', 'ALT', 'Alternativo', '17h', 29, 400));
 add(`${S4}/qua-02-story-arena-e-bowie.png`, 1080, 1920, duasHoras('Hoje à noite', ['19H', 'Arena Rock'], ['23H', 'David Bowie']));
 
+// 13. De 3 a 13 de dezembro (os reels são vídeos, feitos em marca/redes-sociais/reels.py)
+/** Story de caixinha de perguntas: pergunta grande e espaço para o adesivo */
+const caixinha = (pergunta) => `${topoStory}
+<div style="position:absolute;left:0;right:0;top:420px;text-align:center">${rotulo('Responde aqui', 36)}</div>
+<div style="position:absolute;left:80px;right:80px;top:500px;text-align:center;font:700 ${pergunta.length > 40 ? 104 : 124}px/1.02 SG;letter-spacing:-3px">${pergunta}</div>
+<div style="position:absolute;left:140px;right:140px;top:1080px;height:300px;border:3px dashed rgba(244,237,224,.28);border-radius:40px;display:grid;place-items:center;font:500 34px SG;color:#8f889c">cole a caixinha de perguntas aqui</div>
+${faixas(1.2, 'bottom:120px')}`;
+/** Story de pedido de música */
+const storyPedido = async () => `${ondas(540, 860, 200, 90, 10, 0.07)}${topoStory}
+<div style="position:absolute;left:96px;right:96px;top:500px">
+<div style="width:150px;height:150px;border-radius:40px;background:rgba(225,29,46,.18);border:2px solid rgba(225,29,46,.45);display:grid;place-items:center">${await icone('music-2', 84, C.sinal, 2)}</div>
+<div style="font:700 140px/1.02 SG;letter-spacing:-3px;margin-top:56px">Sua vez de escolher</div>
+<div style="font:500 48px/1.35 SG;color:#d9d2e3;margin-top:44px">Peça pelo site. A música entra na fila e toca na rádio.</div></div>
+<div style="position:absolute;left:0;right:0;bottom:470px;text-align:center">${pilula('FAZER PEDIDO')}</div>${espacoLink}
+${faixas(1.2, 'bottom:120px')}`;
+/** Post das matérias do site */
+const materiasPost = async () => `${marcaCanto}
+<div style="position:absolute;left:84px;top:96px;display:flex;align-items:center;gap:18px">${ponto(18)}${rotulo('No site', 30)}</div>
+<div style="position:absolute;left:84px;top:150px">${contorno('NEWS', 300, C.valvula, 'SG', 700, 'letter-spacing:-10px')}</div>
+<div style="position:absolute;left:84px;right:84px;top:500px;font:700 84px/1.02 SG;letter-spacing:-2px">Notícias de rock, música e cultura pop.</div>
+<div style="position:absolute;left:84px;right:84px;top:720px;font:500 40px/1.35 SG;color:#d9d2e3">Matérias curtas, todo dia, em antenarock.com.br/materias</div>
+<div style="position:absolute;right:-60px;bottom:110px;transform:rotate(-12deg)">${await icone('newspaper', 360, 'rgba(225,29,46,.28)', 1.2)}</div>
+${faixas(0.8, 'bottom:0;height:40px')}`;
+/** Post de pergunta para comentários */
+const perguntaPost = (rot, pergunta) => `${marcaCanto}${ondas(980, 200, 120, 70, 7, 0.06)}
+<div style="position:absolute;left:84px;top:96px;display:flex;align-items:center;gap:18px">${ponto(18)}${rotulo(rot, 30)}</div>
+<div style="position:absolute;left:84px;right:84px;top:200px;font:700 108px/1 SG;letter-spacing:-3px">${pergunta}</div>
+<div style="position:absolute;right:40px;bottom:30px">${contorno('?', 640, C.sinal, 'SG', 700)}</div>
+<div style="position:absolute;left:84px;top:640px;font:600 42px SG;color:#d9d2e3">Responde nos comentários 👇</div>
+${faixas(0.8, 'bottom:0;height:40px')}`;
+
+const S5 = '13-dezembro-3-a-13';
+const D = (f, w, h, html) => add(`${S5}/${f}.png`, w, h, html);
+// Quinta 3
+D('qui-03-post-elvis-1968', 1080, 1350, nestaData('03/12', '1968', 'Elvis volta à TV', 'O especial da NBC trouxe o Rei de volta ao palco, depois de anos fazendo filmes.', '#E11D2E'));
+D('qui-03-post-especial-alice-in-chains', 1080, 1350, especial('Hoje', 'Alice In Chains', '#64748B'));
+D('qui-03-story-enquete-sabbath-ozzy', 1080, 1920, enquete('Sabbath', 'Ozzy solo'));
+D('qui-03-story-elvis-e-aic', 1080, 1920, duasHoras('Hoje', ['11H', 'Elvis Presley'], ['23H', 'Alice In Chains']));
+// Sexta 4
+D('sex-04-post-lenda-gita', 1080, 1350, lenda('Gita', 'Raul Seixas', '1974', '#F59E0B'));
+D('sex-04-post-sexta-a-noite', 1080, 1350, agenda('Hoje, sexta', 'Sexta à noite tem rock até de madrugada.', [
+  ['19:00', 'Arena Rock', 'Hard Rock', '#db2777'], ['21:00', 'Antena Rock Mix', 'Rock', '#dc2626'],
+  ['23:00', 'Especial Ramones', 'Especial', '#15803d'], ['23:30', 'Madrugada Antena Rock', 'Rock', '#7c3aed']], 110));
+D('sex-04-story-sexta-a-noite', 1080, 1920, duasHoras('Sexta à noite', ['19H', 'Arena Rock'], ['23H', 'Ramones']));
+D('sex-04-story-enquete-raul-legiao', 1080, 1920, enquete('Raul', 'Legião'));
+// Sábado 5
+D('sab-05-post-pesado', 1080, 1350, poster('Hoje, 14h às 17h', 'PESADO', 'Pesado', '14h', 31, 250));
+D('sab-05-post-lenda-the-trooper', 1080, 1350, lenda('The Trooper', 'Iron Maiden', '1983', '#334155'));
+D('sab-05-story-especial-the-smiths', 1080, 1920, storyEspecial('Hoje', 'The Smiths', '#4338CA'));
+D('sab-05-story-enquete-maiden-metallica', 1080, 1920, enquete('Maiden', 'Metallica'));
+// Domingo 6
+D('dom-06-post-roy-orbison', 1080, 1350, nestaData('06/12', '1988', 'Roy Orbison', 'A voz de Oh, Pretty Woman morreu aos 52 anos.', '#06B6D4'));
+D('dom-06-post-especial-iron-maiden', 1080, 1350, especial('Hoje', 'Iron Maiden', '#334155'));
+D('dom-06-story-pesado-e-maiden', 1080, 1920, duasHoras('Hoje à noite', ['20H', 'Pesado'], ['23H', 'Iron Maiden']));
+D('dom-06-story-enquete-sofa-show', 1080, 1920, enquete('Sofá', 'Show'));
+// Segunda 7
+D('seg-07-post-especial-queen', 1080, 1350, especial('Hoje', 'Queen', '#F59E0B'));
+D('seg-07-post-madrugada', 1080, 1350, agenda('Madrugada de terça', 'Quem fica acordado ouve.', [
+  ['01:00', 'Megadeth', 'Especial', '#64748b'], ['03:00', 'Red Hot Chili Peppers', 'Especial', '#E11D2E'], ['05:00', 'Ramones', 'Especial', '#15803d']], 120));
+D('seg-07-story-especial-queen', 1080, 1920, storyEspecial('Hoje', 'Queen', '#F59E0B'));
+D('seg-07-story-enquete-balada-pauleira', 1080, 1920, enquete('Balada', 'Pauleira'));
+// Terça 8
+D('ter-08-post-jim-morrison', 1080, 1350, nestaData('08/12', '1943', 'Nasce Jim Morrison', 'A voz do The Doors nasceu na Flórida. Light My Fire chegou ao primeiro lugar em 1967.', '#F59E0B'));
+D('ter-08-post-especial-black-sabbath', 1080, 1350, especial('Hoje', 'Black Sabbath', '#7C3AED'));
+D('ter-08-story-especial-black-sabbath', 1080, 1920, storyEspecial('Hoje', 'Black Sabbath', '#7C3AED'));
+D('ter-08-story-enquete-beatles-doors', 1080, 1920, enquete('Beatles', 'Doors'));
+// Quarta 9
+D('qua-09-post-especial-david-bowie', 1080, 1350, especial('Hoje', 'David Bowie', '#06B6D4'));
+D('qua-09-post-anos-70', 1080, 1350, poster('Hoje, 13h às 15h', '70s', 'Rock Anos 70', '13h', 37, 420));
+D('qua-09-story-arena-e-bowie', 1080, 1920, duasHoras('Hoje à noite', ['19H', 'Arena Rock'], ['23H', 'David Bowie']));
+D('qua-09-story-enquete-70-2000', 1080, 1920, enquete('Anos 70', 'Anos 2000'));
+// Quinta 10
+D('qui-10-post-rock-nacional', 1080, 1350, poster('Hoje, meio-dia', 'BR', 'Rock Nacional', '12h', 41, 400));
+D('qui-10-post-materias', 1080, 1350, await materiasPost());
+D('qui-10-story-especial-alice-in-chains', 1080, 1920, storyEspecial('Hoje', 'Alice In Chains', '#64748B'));
+D('qui-10-story-caixinha-especial', 1080, 1920, caixinha('Qual banda merece um especial na rádio?'));
+// Sexta 11
+D('sex-11-post-lenda-back-in-black', 1080, 1350, lenda('Back in Black', 'AC/DC', '1980', '#E11D2E'));
+D('sex-11-post-especial-ramones', 1080, 1350, especial('Hoje', 'Ramones', '#16A34A'));
+D('sex-11-story-peca-sua-musica', 1080, 1920, await storyPedido());
+D('sex-11-story-enquete-acdc-kiss', 1080, 1920, enquete('AC/DC', 'Kiss'));
+// Sábado 12
+D('sab-12-post-grade-de-sabado', 1080, 1350, agenda('Programação', 'Sábado', [
+  ['07:00', 'Antena Rock Mix', 'Rock', '#dc2626'], ['10:00', 'Rock Anos 70', 'Rock / Anos 70', '#ca8a04'],
+  ['13:00', 'Rock Nacional', 'Rock Brasileiro', '#16a34a'], ['14:00', 'Pesado', 'Heavy Metal', '#64748b'],
+  ['17:00', 'Arena Rock', 'Hard Rock', '#db2777'], ['20:00', 'Clássicos Internacionais', 'Classic Rock', '#ea580c'],
+  ['23:00', 'Especial The Smiths', 'Especial', '#4338ca'], ['23:30', 'Madrugada Antena Rock', 'Rock', '#7c3aed']], 86));
+D('sab-12-post-arena-rock', 1080, 1350, poster('Hoje, 17h às 20h', 'ARENA', 'Arena Rock', '17h', 43, 280));
+D('sab-12-story-especial-the-smiths', 1080, 1920, storyEspecial('Hoje', 'The Smiths', '#4338CA'));
+D('sab-12-story-enquete-estadio-casa', 1080, 1920, enquete('Estádio', 'Casa pequena'));
+// Domingo 13
+D('dom-13-post-antena-rock-mix', 1080, 1350, poster('Hoje, 13h às 17h', 'MIX', 'Antena Rock Mix', '13h', 47, 420));
+D('dom-13-post-pergunta-2026', 1080, 1350, perguntaPost('Fim de ano', 'Qual música marcou o seu 2026?'));
+D('dom-13-story-pesado-e-maiden', 1080, 1920, duasHoras('Hoje à noite', ['20H', 'Pesado'], ['23H', 'Iron Maiden']));
+D('dom-13-story-caixinha-fim-de-ano', 1080, 1920, caixinha('Qual música não pode faltar no fim de ano?'));
+
 // ---------- Render ----------
+export { C, FONTES, marca, nome, nomeLinha, faixas, ondas, fundo, rotulo, ponto, icone, pagina, vinil, equalizador, contorno, pilula };
+if (PRINCIPAL) {
+mkdirSync(TMP, { recursive: true });
 const nav = await chromium.launch();
 const pg = await nav.newPage();
 for (const [arq, w, h, html, transparente] of P) {
@@ -600,3 +700,4 @@ for (const [arq, w, h, html, transparente] of P) {
 }
 await nav.close();
 import('node:fs').then((fs) => fs.rmSync(TMP, { recursive: true, force: true }));
+}
