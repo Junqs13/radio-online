@@ -205,12 +205,53 @@ ${eqVivo(900, 300, 24, 0).replace('class="ab" style="', 'class="ab" style="left:
 <div style="text-align:right;${anim(ent('up', 2.4, 0.6))}"><div style="font:800 96px Orbitron;color:${C.sinal}">23H</div><div style="font:600 48px SG;color:#d9d2e3;margin-top:8px">Especial Iron Maiden</div></div></div>`)}
 ${fim(7.8)}`, 3.2);
 
+// ---------- 14 a 20 de dezembro: reels com música do acervo ----------
+// Cada um usa um trecho da própria música (arquivo da pasta Clássicos Internacionais).
+const MUSICAS = process.env.MUSICAS || join(SAIDA, 'musicas');
+/** Reel de uma música: abertura com o disco, três fatos e o cartão final */
+const reelMusica = (arq, { musica, banda, ano, cor, fatos, audio, inicio }) => {
+  const T = 15, F0 = 3.4, F1 = 11.6, passo = (F1 - F0) / fatos.length;
+  const px = musica.length > 22 ? 84 : musica.length > 14 ? 104 : 132;
+  reel(arq, T, `
+${cena(0, F0, `${topo}${etiqueta('Tocando agora', 0.1, 330)}
+${discoGirando(720, cor, ano, 64, 0.2, 'left:180px;top:420px')}
+<div class="ab" style="left:70px;right:70px;top:1200px;text-align:center;font:700 ${px}px/1 SG;letter-spacing:${-px * 0.03}px;${anim(ent('up', 0.5, 0.7))}">${musica}</div>
+<div class="ab" style="left:0;right:0;top:${1200 + px * (musica.length > 22 ? 2.2 : 1.25)}px;text-align:center;font:500 56px SG;color:#d9d2e3;${anim(ent('up', 0.8, 0.7))}">${banda}</div>`)}
+${cena(F0, F1, `${topo}
+<div class="ab" style="left:0;right:0;top:330px;text-align:center;font:600 40px SG;color:${C.valvula};opacity:.8;${anim(ent('down', F0, 0.5))}">${musica} · ${banda}</div>
+${eqVivo(900, 260, 26, 0, 0.22).replace('class="ab" style="', 'class="ab" style="left:90px;top:1180px;')}
+${fatos.map((f, i) => { const t = F0 + i * passo; return `<div class="ab" style="left:0;right:0;top:0;bottom:0;${anim(`fade .3s ease ${t}s both`, ...(i < fatos.length - 1 ? [`sai .3s ease ${t + passo - 0.3}s forwards`] : []))}">
+<div class="ab" style="left:0;right:0;top:520px;text-align:center;font:800 150px/1 Orbitron;color:${cor};text-shadow:0 0 60px ${cor};${anim(ent('pop', t + 0.05, 0.5))}">${f[0]}</div>
+<div class="ab" style="left:100px;right:100px;top:740px;text-align:center;font:700 ${f[1].length > 60 ? 70 : 84}px/1.12 SG;letter-spacing:-1.5px;${anim(ent('up', t + 0.15, 0.55))}">${f[1]}</div></div>`; }).join('')}`)}
+${cena(0, F1, `<div class="ab" style="left:80px;right:80px;top:1520px;display:flex;align-items:center;gap:28px;padding:26px 30px;border-radius:34px;background:rgba(20,18,28,.78);border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 60px rgba(0,0,0,.5);${anim(ent('up', 0.3, 0.6))}">
+<div style="flex:none;width:96px;height:96px;${anim('gira 3.2s linear 0s infinite')}">${vinil(96, cor)}</div>
+<div style="flex:1;min-width:0"><div style="font:700 22px Orbitron;letter-spacing:4px;color:${C.sinal}">● ANTENA ROCK AO VIVO</div>
+<div style="font:700 40px SG;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${musica}</div><div style="font:500 30px SG;color:#bdb6c9">${banda}</div>
+<div style="height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:14px"><div style="height:100%;border-radius:3px;background:linear-gradient(90deg,${C.sinal},${C.neon});transform-origin:left;${anim(`risca ${F1}s linear 0s both`)}"></div></div></div></div>`)}
+${fim(F1)}`, 2.2);
+  R[R.length - 1].audio = { arquivo: join(MUSICAS, audio), inicio };
+};
+reelMusica('seg-14-reel-africa', { musica: 'Africa', banda: 'Toto', ano: '1982', cor: '#F59E0B', audio: 'Toto - Africa.mp3', inicio: 84,
+  fatos: [['1982', 'Saiu no disco Toto IV'], ['Nº 1', 'Chegou ao topo da parada americana em fevereiro de 1983'], ['7H', 'Clássicos Internacionais, de segunda a sexta']] });
+reelMusica('ter-15-reel-kashmir', { musica: 'Kashmir', banda: 'Led Zeppelin', ano: '1975', cor: '#C2410C', audio: 'Led Zeppelin - Kashmir.mp3', inicio: 2,
+  fatos: [['1975', 'Está no disco duplo Physical Graffiti'], ['MARROCOS', 'Robert Plant escreveu a letra numa estrada no sul do Marrocos'], ['CAXEMIRA', 'A banda nunca tinha ido lá quando gravou']] });
+reelMusica('qua-16-reel-born-to-be-wild', { musica: 'Born To Be Wild', banda: 'Steppenwolf', ano: '1968', cor: '#E11D2E', audio: 'Steppenwolf - Born To Be Wild.mp3', inicio: 68,
+  fatos: [['1968', 'Lançada pelo Steppenwolf'], ['1969', 'Virou trilha do filme Easy Rider'], ['METAL', 'A letra fala em heavy metal thunder, um dos primeiros usos do termo no rock']] });
+reelMusica('qui-17-reel-message-in-a-bottle', { musica: 'Message In A Bottle', banda: 'The Police', ano: '1979', cor: '#06B6D4', audio: 'The Police - Message In A Bottle.mp3', inicio: 156,
+  fatos: [['1979', 'Abre o disco Reggatta de Blanc'], ['Nº 1', 'Primeiro single do The Police no topo da parada britânica'], ['STING', 'Escreveu a música sozinho']] });
+reelMusica('sex-18-reel-dont-stop-believin', { musica: "Don't Stop Believin'", banda: 'Journey', ano: '1981', cor: '#7C3AED', audio: "Journey - Don't Stop Believin'.mp3", inicio: 0,
+  fatos: [['1981', 'Saiu no disco Escape'], ['Nº 9', 'Melhor posição na parada americana'], ['2007', 'Tocou na última cena de Família Soprano']] });
+reelMusica('sab-19-reel-layla', { musica: 'Layla', banda: 'Derek & The Dominos', ano: '1970', cor: '#DB2777', audio: 'Derek & The Dominos - Layla.mp3', inicio: 0.5,
+  fatos: [['1970', 'Derek & The Dominos era a banda de Eric Clapton'], ['SLIDE', 'Duane Allman toca a guitarra slide'], ['PATTIE', 'Clapton escreveu pensando em Pattie Boyd']] });
+reelMusica('dom-20-reel-dont-fear-the-reaper', { musica: "(Don't Fear) The Reaper", banda: 'Blue Öyster Cult', ano: '1976', cor: '#64748B', audio: "Blue Öyster Cult - (Don't Fear) The Reaper.mp3", inicio: 0.3,
+  fatos: [['1976', 'Saiu no disco Agents of Fortune'], ['Nº 12', 'Melhor posição na parada americana'], ['2000', 'Virou o esquete More Cowbell, no Saturday Night Live']] });
+
 // ---------- Filmagem ----------
 mkdirSync(TMP, { recursive: true });
 const nav = await chromium.launch();
 const pg = await nav.newPage({ viewport: { width: 1080, height: 1920 } });
 for (const r of R) {
-  if (process.env.SO && !r.arq.startsWith(process.env.SO)) continue;
+  if (process.env.SO && !new RegExp(`^(${process.env.SO})`).test(r.arq)) continue;
   const f = join(TMP, r.arq + '.html');
   writeFileSync(f, `<!doctype html><html><head><meta charset="utf-8"><style>${FONTES}${CSS}
 *{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden}
@@ -248,7 +289,16 @@ body{position:relative;${fundo(1.1)}color:${C.valvula};font-family:SG}</style></
   ff.stdin.end();
   const cod = await fimFF;
   if (cod !== 0) { console.error('ffmpeg falhou', r.arq, cod); continue; }
-  renameSync(tmp, join(SAIDA, `${r.arq}.mp4`));
+  if (r.audio) {
+    // trecho da música, com entrada e saída suaves; o vídeo não é codificado de novo
+    const tmp2 = join(SAIDA, `.${r.arq}.som.mp4`);
+    const c2 = await new Promise((ok) => spawn(FFMPEG, ['-y', '-loglevel', 'error', '-i', tmp, '-ss', String(r.audio.inicio), '-t', String(r.dur), '-i', r.audio.arquivo,
+      '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+      '-af', `afade=t=in:d=0.4,afade=t=out:st=${r.dur - 1.8}:d=1.8`, '-shortest', '-movflags', '+faststart', tmp2], { stdio: 'inherit' }).on('close', ok));
+    if (c2 !== 0) { console.error('mistura de som falhou', r.arq); continue; }
+    rmSync(tmp, { force: true });
+    renameSync(tmp2, join(SAIDA, `${r.arq}.mp4`));
+  } else renameSync(tmp, join(SAIDA, `${r.arq}.mp4`));
   console.log('ok', r.arq, `${r.dur}s`);
 }
 await nav.close();

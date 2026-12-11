@@ -680,6 +680,28 @@ D('dom-13-post-pergunta-2026', 1080, 1350, perguntaPost('Fim de ano', 'Qual mús
 D('dom-13-story-pesado-e-maiden', 1080, 1920, duasHoras('Hoje à noite', ['20H', 'Pesado'], ['23H', 'Iron Maiden']));
 D('dom-13-story-caixinha-fim-de-ano', 1080, 1920, caixinha('Qual música não pode faltar no fim de ano?'));
 
+// 14. De 14 a 20 de dezembro (os reels com música estão em reels.mjs)
+const S6 = '14-dezembro-14-a-20';
+const E = (f, w, h, html) => add(`${S6}/${f}.png`, w, h, html);
+E('seg-14-post-london-calling', 1080, 1350, nestaData('14/12', '1979', 'London Calling', 'O terceiro disco do The Clash chegou às lojas do Reino Unido.', '#E11D2E'));
+E('seg-14-story-especial-queen', 1080, 1920, storyEspecial('Hoje', 'Queen', '#F59E0B'));
+E('ter-15-post-especial-black-sabbath', 1080, 1350, especial('Hoje', 'Black Sabbath', '#7C3AED'));
+E('ter-15-story-enquete-zeppelin-sabbath', 1080, 1920, enquete('Zeppelin', 'Sabbath'));
+E('qua-16-post-especial-david-bowie', 1080, 1350, especial('Hoje', 'David Bowie', '#06B6D4'));
+E('qua-16-story-arena-e-bowie', 1080, 1920, duasHoras('Hoje à noite', ['19H', 'Arena Rock'], ['23H', 'David Bowie']));
+E('qui-17-post-classicos-internacionais', 1080, 1350, poster('Segunda a sexta, 7h às 9h', 'HITS', 'Clássicos Internacionais', '7h', 53, 400));
+E('qui-17-story-especial-alice-in-chains', 1080, 1920, storyEspecial('Hoje', 'Alice In Chains', '#64748B'));
+E('sex-18-post-keith-richards', 1080, 1350, nestaData('18/12', '1943', 'Nasce Keith Richards', 'O guitarrista dos Rolling Stones nasceu em Dartford, na Inglaterra.', '#E11D2E'));
+E('sex-18-story-sexta-a-noite', 1080, 1920, duasHoras('Sexta à noite', ['19H', 'Arena Rock'], ['23H', 'Ramones']));
+E('sab-19-post-grade-de-sabado', 1080, 1350, agenda('Programação', 'Sábado', [
+  ['07:00', 'Antena Rock Mix', 'Rock', '#dc2626'], ['10:00', 'Rock Anos 70', 'Rock / Anos 70', '#ca8a04'],
+  ['13:00', 'Rock Nacional', 'Rock Brasileiro', '#16a34a'], ['14:00', 'Pesado', 'Heavy Metal', '#64748b'],
+  ['17:00', 'Arena Rock', 'Hard Rock', '#db2777'], ['20:00', 'Clássicos Internacionais', 'Classic Rock', '#ea580c'],
+  ['23:00', 'Especial The Smiths', 'Especial', '#4338ca'], ['23:30', 'Madrugada Antena Rock', 'Rock', '#7c3aed']], 86));
+E('sab-19-story-caixinha-classico', 1080, 1920, caixinha('Qual clássico não pode faltar na rádio?'));
+E('dom-20-post-especial-iron-maiden', 1080, 1350, especial('Hoje', 'Iron Maiden', '#334155'));
+E('dom-20-story-enquete-toto-journey', 1080, 1920, enquete('Toto', 'Journey'));
+
 // ---------- Render ----------
 export { C, FONTES, marca, nome, nomeLinha, faixas, ondas, fundo, rotulo, ponto, icone, pagina, vinil, equalizador, contorno, pilula };
 if (PRINCIPAL) {
