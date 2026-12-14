@@ -1,0 +1,24 @@
+{% set ST = {'novo': 'Na fila', 'em_producao': 'Em produção', 'pronto': 'Pronto', 'erro': 'Não deu certo', 'cancelado': 'Cancelado'} %}
+<div id="pedidos" class="pedidos" hx-get="/redes/pedidos" hx-trigger="every 60s" hx-swap="outerHTML">
+  {% if aviso %}<div class="erro">{{ aviso }}</div>{% endif %}
+  {% if enviado %}<div class="ok-msg">Pedido enviado. O Claude confere a fila a cada 2 horas, das 7h30 às 21h30.</div>{% endif %}
+  {% for p in pedidos %}
+  <article class="pedido st-{{ p.status }}">
+    <header>
+      <span class="pedido-status">{% if p.status == 'em_producao' %}<span class="girando"></span>{% endif %}{{ ST.get(p.status, p.status) }}</span>
+      {% if p.periodo_inicio %}<span class="pedido-periodo">{{ p.periodo_inicio[8:10] }}/{{ p.periodo_inicio[5:7] }}{% if p.periodo_fim %} a {{ p.periodo_fim[8:10] }}/{{ p.periodo_fim[5:7] }}{% endif %}</span>{% endif %}
+      <span class="hora">pedido {{ p.created_at | quando }}</span>
+      {% if p.formato %}<span class="pedido-formato">{{ p.formato }}</span>{% endif %}
+    </header>
+    <p class="pedido-texto">{{ p.pedido }}</p>
+    {% if p.musicas %}<p class="pedido-musicas">♪ {{ p.musicas }}</p>{% endif %}
+    {% if p.resposta %}<p class="pedido-resposta">{{ p.resposta }}</p>{% endif %}
+    <div class="pedido-acoes">
+      {% if p.status == 'pronto' and p.semana_id %}<a class="btn secundario pequeno" href="/redes?s={{ p.semana_id }}">Ver no calendário</a>{% endif %}
+      {% if p.status == 'novo' %}<button class="link link-perigo" type="button" hx-post="/redes/pedidos/{{ p.id }}/cancelar" hx-target="#pedidos" hx-swap="outerHTML" hx-confirm="Cancelar este pedido?">Cancelar pedido</button>{% endif %}
+    </div>
+  </article>
+  {% else %}
+  <p class="explica">Nenhum pedido ainda.</p>
+  {% endfor %}
+</div>

@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block corpo %}
+{% set NOME = {'p1': 'Post', 'p2': 'Post 2', 'rl': 'Reels', 'st': 'Story'} %}
+<section class="redes">
+  <div class="redes-topo">
+    <div>
+      <h1 class="redes-titulo">Redes sociais</h1>
+      <p class="explica">Posts, reels e stories que o Claude produz para o Instagram e o Facebook. As peças vêm prontas, com legenda e hashtags.</p>
+    </div>
+    {% include "_redes_sinc.html" %}
+  </div>
+
+  <details class="pedido-box" {% if not semanas %}open{% endif %}>
+    <summary><span class="mais">+</span><span><b>Novo pedido para o Claude</b><br><small>Diga o período, o formato e os temas. O que ficar pronto aparece aqui embaixo.</small></span></summary>
+    <form class="pedido-form" hx-post="/redes/pedidos" hx-target="#pedidos" hx-swap="outerHTML"
+          hx-on::after-request="if (event.detail.successful && !document.querySelector('#pedidos .erro')) this.reset()">
+      <div class="linha-campos">
+        <label>De <input type="date" name="inicio"></label>
+        <label>Até <input type="date" name="fim"></label>
+        <label class="largo">Formato
+          <input name="formato" list="formatos" placeholder="Ex.: 1 post, 1 reels e 1 story por dia">
+          <datalist id="formatos">
+            <option value="1 post, 1 reels e 1 story por dia">
+            <option value="2 posts e 1 story por dia">
+            <option value="3 no feed (1 reels) e 2 stories por dia">
+            <option value="Só reels, 1 por dia">
+          </datalist>
+        </label>
+      </div>
+      <label>O que você quer
+        <textarea name="pedido" rows="4" required placeholder="Temas, datas especiais, programas para divulgar, tom, o que evitar..."></textarea>
+      </label>
+      <label>Músicas para os reels (opcional)
+        <textarea name="musicas" rows="2" placeholder="Ex.: Toto - Africa; Queen - I Want To Break Free. Precisam estar na pasta de músicas da rádio."></textarea>
+      </label>
+      <div class="pedido-rodape">
+        <p class="explica">O Claude confere os pedidos novos a cada 2 horas, das 7h30 às 21h30. O que ficar pronto aparece aqui e no Calendário Antena Rock.</p>
+        <button class="btn aprovar" type="submit">Enviar pedido</button>
+      </div>
+    </form>
+  </details>
+  <h2 class="redes-sub">Seus pedidos</h2>
+  {% include "_redes_pedidos.html" %}
+
+  {% if semanas %}
+  <h2 class="redes-sub">Calendário</h2>
+  <nav class="semanas">
+    {% for x in semanas %}<a href="/redes?s={{ x.id }}" class="chip {{ 'ativo' if x.id == semana.id }}">{{ x.titulo }}</a>{% endfor %}
+  </nav>
+  {% set pecas = semana.pecas %}
+  {% set feitas = pecas | selectattr('arq', 'in', publicados) | list %}
+  <div class="semana-resumo">
+    <span><b>{{ pecas | length }}</b> peças</span>
+    <span><b>{{ pecas | rejectattr('tipo', 'equalto', 'st') | list | length }}</b> no feed</span>
+    <span><b>{{ pecas | selectattr('tipo', 'equalto', 'st') | list | length }}</b> stories</span>
+    <span><b id="n-feitas">{{ feitas | length }}</b> publicadas</span>
+    {% if semana.ritmo %}<span class="ritmo">{{ semana.ritmo }}</span>{% endif %}
+  </div>
+  <div class="dias">
+  {% for d in semana.dias %}
+  {% set e_hoje = (d.m, d.n) == hoje %}
+  {% set passou = ((d.m, d.n) < hoje and not (d.m == 1 and hoje[0] == 12)) or (d.m == 12 and hoje[0] == 1) %}
+  <div class="dia {{ 'hoje' if e_hoje }} {{ 'passou' if passou }}" {% if e_hoje %}id="hoje"{% endif %}>
+    <div class="dia-data"><span class="dia-sem">{{ d.sem }}</span><span class="dia-n">{{ d.n }}<small>/{{ '%02d' % d.m }}</small></span>{% if e_hoje %}<span class="dia-hoje">HOJE</span>{% endif %}{% if d.fato %}<span class="dia-fato">{{ d.fato }}</span>{% endif %}</div>
+    <div class="dia-pecas">
+      {% for p in pecas if p.dia == d.n %}
+      <button type="button" class="peca t-{{ p.tipo }} {{ 'feita' if p.arq in publicados }}" data-arq="{{ p.arq }}">
+        <span class="peca-arte"><img src="/redes/arquivo/img/{{ semana.pasta }}mini/{{ p.arq }}.webp" alt="" loading="lazy">{% if p.tipo == 'rl' %}<span class="play"></span>{% endif %}<span class="feita-tag">✓ publicado</span></span>
+        <span class="peca-info"><span class="peca-tipo">{{ NOME.get(p.tipo, p.tipo) }}</span><span class="peca-hora">{{ p.hora }}</span></span>
+        <span class="peca-tema">{{ p.tema }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  </div>
+  {% else %}
+  <div class="vazio"><p>O calendário ainda não foi baixado. Clique em Sincronizar.</p></div>
+  {% endif %}
+</section>
+
+<dialog id="peca-modal" class="peca-modal">
+  <div class="pm-midia" id="pm-midia"></div>
+  <div class="pm-info">
+    <button class="pm-fechar" type="button" aria-label="Fechar" onclick="this.closest('dialog').close()">×</button>
+    <div class="pm-meta" id="pm-meta"></div>
+    <h3 id="pm-tema"></h3>
+    <div class="pm-bloco"><div class="pm-rot">Legenda <button class="btn secundario pequeno" type="button" data-copiar="legenda">Copiar</button></div><p id="pm-legenda" class="pm-texto"></p></div>
+    <div class="pm-bloco" id="pm-tags-bloco"><div class="pm-rot">Hashtags <button class="btn secundario pequeno" type="button" data-copiar="tags">Copiar</button></div><p id="pm-tags" class="pm-texto pm-tags"></p></div>
+    <div class="pm-bloco" id="pm-nota-bloco"><div class="pm-rot">Na hora de postar</div><p id="pm-nota" class="pm-texto"></p></div>
+    <div class="pm-botoes">
+      <button class="btn aprovar" type="button" data-copiar="tudo">Copiar legenda + hashtags</button>
+      <a class="btn secundario" id="pm-baixar" href="#">Baixar</a>
+      <a class="btn secundario" id="pm-capa" href="#">Baixar capa</a>
+      <button class="btn secundario" type="button" id="pm-publicado">Marcar como publicado</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const SEM = {{ (semana or {}) | tojson }};
+  const PUB = new Set({{ publicados | list | tojson }});
+  const modal = document.getElementById('peca-modal');
+  const url = (pasta, arq, ext, baixar) => `/redes/arquivo/img/${SEM.pasta}${pasta}/${arq}.${ext}${baixar ? '?baixar=1' : ''}`;
+  const NOME = { p1: 'Post', p2: 'Post 2', rl: 'Reels', st: 'Story' };
+  let atual = null;
+  function copiar(texto, botao) {
+    const pronto = () => { const t = botao.textContent; botao.textContent = 'Copiado'; setTimeout(() => botao.textContent = t, 1500); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(pronto);
+    else { const a = document.createElement('textarea'); a.value = texto; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); pronto(); }
+  }
+  function abrir(arq) {
+    const p = SEM.pecas.find((x) => x.arq === arq); if (!p) return;
+    atual = p;
+    const d = SEM.dias.find((x) => x.n === p.dia) || {};
+    const midia = document.getElementById('pm-midia');
+    midia.className = 'pm-midia ' + (p.tipo === 'p1' || p.tipo === 'p2' ? 'quadrado' : 'vertical');
+    midia.innerHTML = p.tipo === 'rl'
+      ? `<video src="${url('video', p.arq, 'mp4')}" poster="${url('full', p.arq, 'jpg')}" controls playsinline loop></video>`
+      : `<img src="${url('full', p.arq, 'jpg')}" alt="">`;
+    const som = p.tipo === 'rl' ? (SEM.comSom ? 'vídeo com música' : 'vídeo sem som') : (p.tipo === 'st' ? '1080 × 1920' : '1080 × 1350');
+    document.getElementById('pm-meta').innerHTML = [`${d.sem || ''}, ${p.dia}/${String(d.m || '').padStart(2, '0')}`, NOME[p.tipo], `Postar às ${p.hora}`, som].map((t) => `<span>${t}</span>`).join('');
+    document.getElementById('pm-tema').textContent = p.tema;
+    document.getElementById('pm-legenda').textContent = p.legenda || '';
+    document.getElementById('pm-tags').textContent = p.tags || '';
+    document.getElementById('pm-tags-bloco').hidden = !p.tags;
+    document.getElementById('pm-nota').textContent = p.nota || '';
+    document.getElementById('pm-nota-bloco').hidden = !p.nota;
+    const b = document.getElementById('pm-baixar');
+    b.href = p.tipo === 'rl' ? url('video', p.arq, 'mp4', 1) : url('full', p.arq, 'jpg', 1);
+    b.textContent = p.tipo === 'rl' ? 'Baixar vídeo' : 'Baixar arte';
+    const c = document.getElementById('pm-capa'); c.hidden = p.tipo !== 'rl'; c.href = url('full', p.arq, 'jpg', 1);
+    marcarBotao();
+    modal.showModal();
+  }
+  function marcarBotao() {
+    const f = PUB.has(atual.arq), b = document.getElementById('pm-publicado');
+    b.textContent = f ? '✓ Publicado (desmarcar)' : 'Marcar como publicado';
+    b.classList.toggle('ativo', f);
+  }
+  document.addEventListener('click', async (e) => {
+    const card = e.target.closest('.peca'); if (card) return abrir(card.dataset.arq);
+    const cp = e.target.closest('[data-copiar]');
+    if (cp && atual) {
+      const leg = atual.legenda || '', tags = atual.tags || '';
+      return copiar(cp.dataset.copiar === 'legenda' ? leg : cp.dataset.copiar === 'tags' ? tags : (tags ? leg + '\n\n' + tags : leg), cp);
+    }
+    if (e.target.id === 'pm-publicado' && atual) {
+      const r = await fetch('/redes/publicado', { method: 'POST', body: new URLSearchParams({ chave: atual.arq }) });
+      const j = await r.json();
+      j.publicado ? PUB.add(atual.arq) : PUB.delete(atual.arq);
+      document.querySelector(`.peca[data-arq="${atual.arq}"]`)?.classList.toggle('feita', j.publicado);
+      document.getElementById('n-feitas').textContent = SEM.pecas.filter((x) => PUB.has(x.arq)).length;
+      marcarBotao();
+    }
+    if (e.target === modal) modal.close();
+  });
+  modal.addEventListener('close', () => modal.querySelector('video')?.pause());
+  // quando a sincronização termina com conteúdo novo, recarrega a página
+  const inicial = document.getElementById('redes-sinc').dataset.ultima;
+  document.body.addEventListener('htmx:afterSwap', (e) => {
+    const s = document.getElementById('redes-sinc');
+    if (s && !s.dataset.rodando && s.dataset.ultima && s.dataset.ultima !== inicial) location.reload();
+  });
+  const pedidoLink = new URLSearchParams(location.search).get('abrir'); if (pedidoLink) abrir(pedidoLink);
+})();
+</script>
+{% endblock %}
