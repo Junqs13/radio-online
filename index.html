@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendário Antena Rock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Monoton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Calendário editorial da Antena Rock: o mundo da marca (palco escuro, sinal vermelho, neon roxo).
+   Layout: cabeçalho com resumo; a semana em faixas, um dia por faixa, três peças por dia; painel de detalhe e prévia do feed. */
+:root {
+  --palco: #0B0A10;
+  --placa: #14121B;
+  --borda: #2A2633;
+  --valvula: #F4EDE0;
+  --cinza: #A39CB0;
+  --sinal: #E11D2E;
+  --neon: #7C3AED;
+  --ok: #22C55E;
+  --display: "Orbitron", "Arial Black", system-ui, sans-serif;
+  --body: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--palco); }
+body {
+  background:
+    radial-gradient(60rem 40rem at -10% -10%, rgba(225,29,46,.20), transparent 60%),
+    radial-gradient(50rem 40rem at 110% 0%, rgba(124,58,237,.16), transparent 60%),
+    var(--palco);
+  color: var(--valvula); font-family: var(--body); line-height: 1.5; min-height: 100vh;
+}
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--sinal); outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 40px) 80px; }
+
+/* Cabeçalho */
+.topo { display: grid; gap: 28px; grid-template-columns: 1fr auto; align-items: end; padding-bottom: 28px; border-bottom: 1px solid var(--borda); }
+.marca { display: flex; align-items: center; gap: 16px; }
+.nome { display: flex; flex-direction: column; line-height: 1; }
+.nome b { font: 800 13px var(--display); letter-spacing: .5em; }
+.nome i { font: 400 34px "Monoton", var(--display); color: var(--sinal); font-style: normal; margin-top: 4px; }
+.titulo { margin-top: 26px; }
+.eyebrow { font: 700 12px var(--body); letter-spacing: .28em; text-transform: uppercase; color: var(--sinal); display: flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--sinal); box-shadow: 0 0 12px var(--sinal); }
+h1 { font: 700 clamp(30px, 4.2vw, 46px)/1.05 var(--body); letter-spacing: -.03em; margin-top: 12px; text-wrap: balance; }
+h1 span { color: var(--cinza); font-weight: 500; }
+.numeros { display: flex; gap: 10px; flex-wrap: wrap; }
+.num { background: var(--placa); border: 1px solid var(--borda); border-radius: 16px; padding: 14px 18px; min-width: 116px; }
+.num strong { display: block; font: 800 30px var(--display); font-variant-numeric: tabular-nums; }
+.num small { font-size: 12px; color: var(--cinza); text-transform: uppercase; letter-spacing: .12em; }
+.num.feito strong { color: var(--ok); }
+
+/* Barra de controle */
+.barra.semanas { margin: 26px 0 0; }
+h1 b { font-weight: 700; }
+.barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 26px 0 8px; }
+.grupo { display: flex; gap: 6px; flex-wrap: wrap; background: var(--placa); border: 1px solid var(--borda); padding: 5px; border-radius: 14px; }
+.grupo button { background: transparent; border: 0; padding: 8px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--cinza); }
+.grupo button[aria-pressed="true"] { background: var(--sinal); color: #fff; box-shadow: 0 0 22px rgba(225,29,46,.35); }
+.grupo button:hover:not([aria-pressed="true"]) { color: var(--valvula); background: rgba(255,255,255,.05); }
+
+/* Semana */
+.dia { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--borda); }
+.dia-rot { position: sticky; top: 20px; align-self: start; }
+.dia-rot .sem { font: 800 14px var(--display); letter-spacing: .25em; color: var(--cinza); text-transform: uppercase; }
+.dia-rot .n { font: 800 64px/1 var(--display); letter-spacing: -.04em; margin-top: 4px; }
+.dia-rot .n small { font-size: 18px; color: var(--cinza); letter-spacing: 0; }
+.dia-rot .fato { margin-top: 10px; font-size: 13px; color: var(--valvula); background: linear-gradient(90deg, rgba(225,29,46,.25), rgba(124,58,237,.18)); border: 1px solid rgba(225,29,46,.35); padding: 6px 10px; border-radius: 10px; display: inline-block; }
+.pecas { display: grid; grid-template-columns: 1fr 1fr .78fr; gap: 16px; align-items: start; }
+.card { background: var(--placa); border: 1px solid var(--borda); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform .18s, border-color .18s; position: relative; }
+.card:hover { transform: translateY(-3px); border-color: #3d3747; }
+.card.feito { border-color: rgba(34,197,94,.45); }
+.arte { position: relative; background: #000; border: 0; padding: 0; text-align: left; display: block; width: 100%; }
+.arte img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.card.story .arte img { aspect-ratio: 9 / 16; }
+.linha { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.selo { font: 700 11px var(--body); letter-spacing: .14em; text-transform: uppercase; padding: 4px 8px; border-radius: 7px; background: rgba(255,255,255,.06); }
+.selo.p1 { color: #ff8a95; } .selo.p2 { color: #b99bff; } .selo.st { color: #67e8f9; } .selo.rl { color: #fcd34d; }
+.card .arte { position: relative; }
+.card .play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(11,10,16,.6); border: 2px solid rgba(244,237,224,.85); backdrop-filter: blur(6px); }
+.card .play::after { content: ''; position: absolute; left: 25px; top: 19px; border-left: 18px solid #F4EDE0; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+.caixa .grande video { max-height: 78vh; max-width: 100%; border-radius: 12px; background: #000; }
+@media (max-width: 760px) { .caixa .grande video { max-height: 60vh; } }
+.hora { font: 700 12px var(--body); padding: 4px 8px; border-radius: 7px; background: var(--sinal); color: #fff; white-space: nowrap; }
+.feito-tag { position: absolute; inset: auto 10px 10px auto; background: var(--ok); color: #05210f; font-weight: 700; font-size: 12px; padding: 4px 9px; border-radius: 8px; display: none; }
+.card.feito .feito-tag { display: block; }
+.info { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.tema { font-weight: 700; font-size: 16px; line-height: 1.25; }
+.trecho { font-size: 13px; color: var(--cinza); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.acoes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+.btn { border: 1px solid var(--borda); background: rgba(255,255,255,.03); padding: 7px 11px; border-radius: 10px; font-size: 13px; font-weight: 600; display: inline-flex; gap: 6px; align-items: center; text-decoration: none; color: var(--valvula); }
+.btn:hover { background: rgba(255,255,255,.08); }
+.btn.forte { background: var(--sinal); border-color: var(--sinal); color: #fff; }
+.btn.forte:hover { background: #f0303f; }
+body.sem-download .baixa { display: none; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.btn.check[aria-pressed="true"] { background: rgba(34,197,94,.15); border-color: rgba(34,197,94,.5); color: #86efac; }
+
+/* Prévia do feed */
+.feed { display: none; margin-top: 28px; }
+.feed.on { display: block; }
+.celular { max-width: 420px; margin: 0 auto; background: #000; border: 1px solid var(--borda); border-radius: 36px; padding: 18px 0 24px; box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 8px #15131b; }
+.perfil { display: flex; gap: 16px; align-items: center; padding: 6px 18px 14px; }
+.perfil img { width: 74px; height: 74px; border-radius: 50%; border: 2px solid var(--sinal); }
+.perfil b { font-size: 15px; } .perfil p { font-size: 13px; color: var(--cinza); line-height: 1.35; margin-top: 2px; }
+.perfil a { color: #8ab4ff; font-size: 13px; text-decoration: none; }
+.grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.grade img { aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
+.feed-nota { text-align: center; color: var(--cinza); font-size: 13px; margin-top: 14px; }
+
+/* Painel de detalhe */
+.painel { position: fixed; inset: 0; background: rgba(5,4,8,.78); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+.painel.on { display: flex; }
+.caixa { background: var(--placa); border: 1px solid var(--borda); border-radius: 24px; width: min(1040px, 100%); max-height: 100%; overflow: auto; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); }
+.caixa .grande { background: #000; display: flex; align-items: center; justify-content: center; padding: 18px; }
+.caixa .grande img { max-height: 78vh; border-radius: 12px; }
+.texto { padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 16px; }
+.texto h2 { font: 700 26px/1.15 var(--body); letter-spacing: -.02em; text-wrap: balance; }
+.meta { display: flex; gap: 8px; flex-wrap: wrap; }
+.meta span { font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 8px; background: rgba(255,255,255,.06); color: var(--cinza); }
+.bloco { background: var(--palco); border: 1px solid var(--borda); border-radius: 14px; padding: 14px 16px; }
+.bloco h3 { font: 700 11px var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--sinal); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.bloco p { white-space: pre-wrap; font-size: 15px; max-width: 65ch; }
+.bloco .tags { color: #b99bff; }
+.fechar { position: sticky; top: 0; margin-left: auto; background: var(--palco); border: 1px solid var(--borda); width: 36px; height: 36px; border-radius: 10px; font-size: 18px; }
+.aviso { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--valvula); color: var(--palco); font-weight: 700; padding: 10px 16px; border-radius: 12px; opacity: 0; transition: .2s; z-index: 20; pointer-events: none; }
+.aviso.on { opacity: 1; transform: translateX(-50%); }
+.faixas { height: 22px; display: grid; gap: 4px; margin-top: 40px; }
+.faixas i { display: block; background: linear-gradient(90deg, var(--sinal), var(--neon)); border-radius: 4px; }
+.faixas i:nth-child(1) { height: 6px; } .faixas i:nth-child(2) { height: 4px; opacity: .6; } .faixas i:nth-child(3) { height: 2px; opacity: .35; }
+.rodape { color: var(--cinza); font-size: 13px; margin-top: 14px; max-width: 70ch; }
+
+@media (max-width: 900px) {
+  .topo { grid-template-columns: 1fr; }
+  .dia { grid-template-columns: 1fr; gap: 14px; }
+  .dia-rot { position: static; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .dia-rot .n { font-size: 40px; }
+  .caixa { grid-template-columns: 1fr; }
+  .caixa .grande img { max-height: 60vh; }
+}
+@media (max-width: 620px) {
+  .pecas { grid-template-columns: 1fr 1fr; }
+  .card.story { grid-column: span 2; display: grid; grid-template-columns: 42% 1fr; }
+  .numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .num { min-width: 0; padding: 10px; }
+  .num strong { font-size: 22px; }
+  .num small { font-size: 10px; letter-spacing: .06em; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topo">
+    <div>
+      <div class="marca">
+        <svg width="54" height="54" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#E11D2E"/><stop offset="1" stop-color="#7C3AED"/></linearGradient><clipPath id="c"><path d="M100 46 L152 184 H48 Z"/></clipPath></defs><path d="M84 20 A22 22 0 0 0 84 52 M116 20 A22 22 0 0 1 116 52" fill="none" stroke="#E11D2E" stroke-width="6" stroke-linecap="round"/><path d="M70 6 A40 40 0 0 0 70 66 M130 6 A40 40 0 0 1 130 66" fill="none" stroke="#7C3AED" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="36" r="9" fill="#F4EDE0"/><g clip-path="url(#c)" fill="url(#g)"><rect x="40" y="132" width="120" height="13"/><rect x="40" y="152" width="120" height="10"/><rect x="40" y="169" width="120" height="7"/><rect x="40" y="181" width="120" height="4"/></g><path d="M100 46 L152 184 H48 Z" fill="none" stroke="#F4EDE0" stroke-width="7" stroke-linejoin="round"/><path d="M81 96 H119 M71 122 H129 M100 46 L81 96 L119 96 L71 122" fill="none" stroke="#F4EDE0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <div class="nome"><b>ANTENA</b><i>ROCK</i></div>
+      </div>
+      <div class="titulo">
+        <p class="eyebrow">Calendário de conteúdo · Instagram e Facebook</p>
+        <h1><b id="titulo-semana">26 de novembro a 2 de dezembro</b> <span id="ritmo">· 2 posts e 1 story por dia</span></h1>
+      </div>
+    </div>
+    <div class="numeros" aria-label="Resumo da semana">
+      <div class="num"><strong id="n-pecas">21</strong><small>peças</small></div>
+      <div class="num"><strong id="n-posts">14</strong><small id="n-posts-rot">posts</small></div>
+      <div class="num"><strong id="n-st">7</strong><small>stories</small></div>
+      <div class="num feito"><strong id="feitos">0</strong><small>publicadas</small></div>
+    </div>
+  </header>
+
+  <div class="barra semanas" role="group" aria-label="Semana">
+    <div class="grupo" id="semanas"></div>
+  </div>
+  <div class="barra">
+    <div class="grupo" role="group" aria-label="Mostrar">
+      <button id="f-todos" aria-pressed="true">Tudo</button>
+      <button id="f-posts" aria-pressed="false">Só posts</button>
+      <button id="f-stories" aria-pressed="false">Só stories</button>
+    </div>
+    <button class="btn forte baixa" id="baixar-tudo">Baixar todas as artes (.zip)</button>
+    <div class="grupo" role="group" aria-label="Visão">
+      <button id="v-semana" aria-pressed="true">Semana</button>
+      <button id="v-feed" aria-pressed="false">Prévia do feed</button>
+    </div>
+  </div>
+
+  <main id="semana"></main>
+  <section class="feed" id="feed" aria-label="Prévia do feed do Instagram"></section>
+
+  <div class="faixas" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="rodape">Clique numa arte para ver grande e copiar a legenda. "Baixar" salva a arte em tamanho real (1080 px), e o botão do topo baixa todas de uma vez, separadas por dia. Nos reels, "Baixar" salva o vídeo e o painel também oferece a capa. A marcação de publicado fica guardada só neste navegador. Toda legenda já leva o chamado para antenarock.com.br; no Instagram, se preferir, troque por "link na bio".</p>
+</div>
+
+<div class="painel" id="painel" role="dialog" aria-modal="true" aria-labelledby="p-tema">
+  <div class="caixa">
+    <div class="grande"><img id="p-img" alt=""><video id="p-vid" controls playsinline loop muted preload="metadata" style="display:none"></video></div>
+    <div class="texto">
+      <button class="fechar" id="p-fechar" aria-label="Fechar">×</button>
+      <div class="meta" id="p-meta"></div>
+      <h2 id="p-tema"></h2>
+      <div class="bloco"><h3>Legenda <button class="btn" data-copiar="legenda">Copiar</button></h3><p id="p-legenda"></p></div>
+      <div class="bloco" id="p-tags-bloco"><h3>Hashtags <button class="btn" data-copiar="tags">Copiar</button></h3><p class="tags" id="p-tags"></p></div>
+      <div class="bloco" id="p-nota-bloco"><h3>Na hora de postar</h3><p id="p-nota"></p></div>
+      <div class="acoes"><button class="btn forte" data-copiar="tudo">Copiar legenda + hashtags</button><button class="btn baixa" id="p-baixar">Baixar arte</button><button class="btn baixa" id="p-capa" style="display:none">Baixar capa</button></div>
+    </div>
+  </div>
+</div>
+<div class="aviso" id="aviso" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script>
+// Os dados das semanas ficam em calendario.json (o mesmo arquivo que o Radar lê)
+let SEMANAS = [];
+let SEM = null;
+let DIAS = [];
+let P = [];
+const mini = (arq) => `img/${SEM.pasta}mini/${arq}.webp`;
+const grande = (arq) => `img/${SEM.pasta}full/${arq}.jpg`;
+const NOME = { p1: 'Post 1', p2: 'Post 2', st: 'Story', rl: 'Reels' };
+const video = (arq) => `img/${SEM.pasta}video/${arq}.mp4`;
+const MES = ['', 'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const vertical = (p) => p.tipo === 'st' || p.tipo === 'rl';
+
+const salvos = (() => { try { return JSON.parse(localStorage.getItem('ar-publicados') || '[]'); } catch { return []; } })();
+const feitos = new Set(salvos);
+const guardar = () => { try { localStorage.setItem('ar-publicados', JSON.stringify([...feitos])); } catch {} };
+let filtro = 'todos';
+
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function render() {
+  const sem = document.getElementById('semana');
+  sem.innerHTML = DIAS.map((d) => {
+    const itens = P.filter((p) => p.dia === d.n && (filtro === 'todos' || (filtro === 'posts' ? p.tipo !== 'st' : p.tipo === 'st')));
+    if (!itens.length) return '';
+    return `<section class="dia" aria-label="${d.sem}, ${d.n} de ${MES[d.m]}">
+      <div class="dia-rot"><p class="sem">${d.sem}</p><p class="n">${String(d.n).padStart(2, '0')}<small>/${d.m}</small></p>${d.fato ? `<p class="fato">${d.fato}</p>` : ''}</div>
+      <div class="pecas">${itens.map(card).join('')}</div></section>`;
+  }).join('');
+  document.getElementById('feitos').textContent = P.filter((p) => feitos.has(p.arq)).length;
+}
+function card(p) {
+  const i = P.indexOf(p);
+  const f = feitos.has(p.arq);
+  return `<article class="card ${vertical(p) ? 'story' : ''} ${p.tipo} ${f ? 'feito' : ''}">
+    <button class="arte" data-abrir="${i}" aria-label="Ver ${esc(p.tema)} em detalhe">
+      <img src="${mini(p.arq)}" alt="Arte: ${esc(p.tema)}" loading="lazy">
+      <span class="feito-tag">✓ Publicado</span>${p.tipo === 'rl' ? '<span class="play" aria-hidden="true"></span>' : ''}
+    </button>
+    <div class="info">
+      <p class="linha"><span class="selo ${p.tipo}">${NOME[p.tipo]}</span><span class="hora">Postar às ${p.hora}</span></p>
+      <p class="tema">${esc(p.tema)}</p>
+      <p class="trecho">${esc(p.legenda.replace(/\n+/g, ' '))}</p>
+      <div class="acoes">
+        <button class="btn forte" data-copia="${i}">Copiar legenda</button>
+        <button class="btn baixa" data-baixar="${i}">Baixar</button>
+        <button class="btn check" data-feito="${i}" aria-pressed="${f}">${f ? '✓ Publicado' : 'Marcar publicado'}</button>
+      </div>
+    </div></article>`;
+}
+function feed() {
+  // No perfil, o post mais novo aparece primeiro: domingo à noite no topo
+  const posts = P.filter((p) => p.tipo !== 'st').slice().reverse();
+  document.getElementById('feed').innerHTML = `<div class="celular">
+    <div class="perfil"><img src="img/perfil.webp" alt="">
+      <div><b>radio_antenarock</b><p>Rádio online de rock, 24 horas no ar. Nacional e internacional, dos anos 50 até hoje. Feita em Sorocaba, SP.</p><a href="https://antenarock.com.br">antenarock.com.br</a></div></div>
+    <div class="grade">${posts.map((p) => `<img src="${mini(p.arq)}" alt="${esc(p.tema)}">`).join('')}</div></div>
+    <p class="feed-nota">Como o perfil fica na ${SEM.fim}, com os ${posts.length} posts do período${P.some((p) => p.tipo === 'rl') ? ' (os reels aparecem pela capa)' : ''}. O Instagram mostra cada post cortado em 3:4 na grade.</p>`;
+}
+
+const aviso = (t) => { const a = document.getElementById('aviso'); a.textContent = t; a.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('on'), 1800); };
+async function copiar(t, ok) {
+  try { await navigator.clipboard.writeText(t); aviso(ok); }
+  catch { aviso('Não deu para copiar aqui. Selecione o texto e copie.'); }
+}
+
+let aberto = null;
+function abrir(i) {
+  const p = P[i]; aberto = p;
+  const d = DIAS.find((x) => x.n === p.dia);
+  const vid = document.getElementById('p-vid');
+  const img = document.getElementById('p-img');
+  if (p.tipo === 'rl') { img.style.display = 'none'; vid.style.display = ''; vid.poster = grande(p.arq); vid.src = video(p.arq); vid.play().catch(() => {}); }
+  else { vid.pause(); vid.removeAttribute('src'); vid.style.display = 'none'; img.style.display = ''; }
+  document.getElementById('p-img').src = grande(p.arq);
+  document.getElementById('p-img').alt = `Arte: ${p.tema}`;
+  document.getElementById('p-tema').textContent = p.tema;
+  document.getElementById('p-meta').innerHTML = [`${d.sem}, ${String(d.n).padStart(2, '0')}/${d.m}`, NOME[p.tipo], `Postar às ${p.hora}`, p.tipo === 'rl' ? `Vídeo 1080 × 1920, ${SEM.comSom ? 'com música' : 'sem som'}` : p.tipo === 'st' ? '1080 × 1920' : '1080 × 1350'].map((m) => `<span>${m}</span>`).join('');
+  document.getElementById('p-legenda').textContent = p.legenda;
+  document.getElementById('p-tags').textContent = p.tags || '';
+  document.getElementById('p-tags-bloco').style.display = p.tags ? '' : 'none';
+  document.getElementById('p-nota').textContent = p.nota || '';
+  document.getElementById('p-nota-bloco').style.display = p.nota ? '' : 'none';
+  document.getElementById('p-baixar').dataset.baixar = i;
+  document.getElementById('p-baixar').textContent = p.tipo === 'rl' ? 'Baixar vídeo' : 'Baixar arte';
+  const capa = document.getElementById('p-capa');
+  capa.style.display = p.tipo === 'rl' ? '' : 'none'; capa.dataset.capa = i;
+  document.getElementById('painel').classList.add('on');
+  document.getElementById('p-fechar').focus();
+}
+const fechar = () => { document.getElementById('painel').classList.remove('on'); document.getElementById('p-vid').pause(); };
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button, .painel');
+  if (!t) return;
+  if (t.id === 'painel' && e.target === t) return fechar();
+  if (t.dataset.abrir) return abrir(+t.dataset.abrir);
+  if (t.dataset.copia) { const p = P[+t.dataset.copia]; return copiar(p.tags ? `${p.legenda}\n\n${p.tags}` : p.legenda, 'Legenda copiada'); }
+  if (t.dataset.feito) {
+    const p = P[+t.dataset.feito];
+    feitos.has(p.arq) ? feitos.delete(p.arq) : feitos.add(p.arq);
+    guardar(); render(); return;
+  }
+  if (t.dataset.copiar && aberto) {
+    const p = aberto;
+    const txt = t.dataset.copiar === 'legenda' ? p.legenda : t.dataset.copiar === 'tags' ? p.tags : (p.tags ? `${p.legenda}\n\n${p.tags}` : p.legenda);
+    return copiar(txt, 'Copiado');
+  }
+  if (t.id === 'p-fechar') return fechar();
+  const grupos = { 'f-todos': 'todos', 'f-posts': 'posts', 'f-stories': 'stories' };
+  if (grupos[t.id]) {
+    filtro = grupos[t.id];
+    ['f-todos', 'f-posts', 'f-stories'].forEach((id) => document.getElementById(id).setAttribute('aria-pressed', id === t.id));
+    return render();
+  }
+  if (t.id === 'v-semana' || t.id === 'v-feed') {
+    const feedOn = t.id === 'v-feed';
+    document.getElementById('v-semana').setAttribute('aria-pressed', !feedOn);
+    document.getElementById('v-feed').setAttribute('aria-pressed', feedOn);
+    document.getElementById('semana').style.display = feedOn ? 'none' : '';
+    document.getElementById('feed').classList.toggle('on', feedOn);
+  }
+});
+// Baixar: o visualizador só salva arquivos pela permissão de download, com uma confirmação para quem baixa
+let downloads = null;
+document.body.classList.add('sem-download');
+if (window.claude && claude.use) {
+  claude.use('downloads').then((d) => { downloads = d; if (d) document.body.classList.remove('sem-download'); }).catch(() => {});
+}
+const arquivo = async (arq) => (await fetch(grande(arq))).blob();
+const arquivoVideo = async (arq) => (await fetch(video(arq))).blob();
+async function salvar(filename, data) {
+  try { await downloads.save({ filename, data }); aviso('Arquivo enviado para o seu computador'); }
+  catch (e) { if (e && e.code !== 'declined') aviso(e.code === 'rate_limited' ? 'Espere a janela anterior e tente de novo' : 'Não deu para baixar aqui'); }
+}
+async function baixarUma(i) {
+  if (!downloads) return;
+  const p = P[i];
+  if (p.tipo === 'rl') await salvar(`${p.arq}.mp4`, await arquivoVideo(p.arq));
+  else await salvar(`${p.arq}.jpg`, await arquivo(p.arq));
+}
+async function baixarCapa(i) {
+  if (!downloads) return;
+  const p = P[i];
+  await salvar(`${p.arq}-capa.jpg`, await arquivo(p.arq));
+}
+async function baixarTudo(btn) {
+  if (!downloads || !window.JSZip) return aviso('Não deu para montar o zip aqui');
+  btn.disabled = true; const txt = btn.textContent; btn.textContent = 'Montando o zip...';
+  try {
+    const zip = new JSZip();
+    for (const p of P) {
+      const d = DIAS.find((x) => x.n === p.dia);
+      const pasta = zip.folder(`${String(p.dia).padStart(2, '0')}-${d.sem.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')}`);
+      if (p.tipo === 'rl') { pasta.file(`${p.arq}.mp4`, await arquivoVideo(p.arq)); pasta.file(`${p.arq}-capa.jpg`, await arquivo(p.arq)); }
+      else pasta.file(`${p.arq}.jpg`, await arquivo(p.arq));
+    }
+    await salvar(SEM.zip, await zip.generateAsync({ type: 'blob' }));
+  } catch { aviso('Não deu para montar o zip'); }
+  finally { btn.disabled = false; btn.textContent = txt; }
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-baixar], [data-capa], #baixar-tudo');
+  if (!b) return;
+  e.stopPropagation();
+  if (b.id === 'baixar-tudo') baixarTudo(b); else if (b.id === 'p-capa') baixarCapa(+b.dataset.capa); else baixarUma(+b.dataset.baixar);
+}, true);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); });
+function trocarSemana(sem, empurrar) {
+  SEM = sem; DIAS = sem.dias; P = sem.pecas;
+  document.getElementById('titulo-semana').textContent = sem.titulo;
+  document.getElementById('ritmo').textContent = '· ' + sem.ritmo;
+  const nRl = sem.pecas.filter((p) => p.tipo === 'rl').length;
+  document.getElementById('n-pecas').textContent = sem.pecas.length;
+  document.getElementById('n-posts').textContent = sem.pecas.filter((p) => p.tipo !== 'st').length;
+  document.getElementById('n-posts-rot').textContent = nRl ? `no feed (${nRl} reels)` : 'posts';
+  document.getElementById('n-st').textContent = sem.pecas.filter((p) => p.tipo === 'st').length;
+  document.getElementById('semanas').innerHTML = SEMANAS.map((x) => `<button data-semana="${x.id}" aria-pressed="${x === sem}">${x.titulo}</button>`).join('');
+  if (empurrar) { try { history.replaceState(null, '', '#' + sem.id); } catch {} }
+  render(); feed();
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-semana]');
+  if (b) trocarSemana(SEMANAS.find((x) => x.id === b.dataset.semana), true);
+});
+window.addEventListener('hashchange', () => { const x = SEMANAS.find((y) => '#' + y.id === location.hash); if (x && x !== SEM) trocarSemana(x, false); });
+fetch('calendario.json', { cache: 'no-cache' }).then((r) => r.json()).then((j) => {
+  SEMANAS = j.semanas;
+  SEM = SEMANAS.find((x) => '#' + x.id === location.hash) || SEMANAS[0];
+  trocarSemana(SEM, false);
+}).catch(() => { document.getElementById('titulo-semana').textContent = 'Não consegui carregar o calendário'; });
+</script>
+</body>
+</html>
