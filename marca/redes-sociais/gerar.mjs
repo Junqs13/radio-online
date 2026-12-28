@@ -702,6 +702,80 @@ E('sab-19-story-caixinha-classico', 1080, 1920, caixinha('Qual clássico não po
 E('dom-20-post-especial-iron-maiden', 1080, 1350, especial('Hoje', 'Iron Maiden', '#334155'));
 E('dom-20-story-enquete-toto-journey', 1080, 1920, enquete('Toto', 'Journey'));
 
+// 15. Grade 2027 (no ar em 1º de janeiro de 2027). Os dados vêm de grade-2027.json, o mesmo arquivo que gera o SQL.
+const G27 = JSON.parse((await import('node:fs')).readFileSync(join(AQUI, 'grade-2027.json'), 'utf8'));
+const CURTO = { 'Café com Rock': 'Café com Rock', 'Antena Rock Mix': 'Mix', 'Especial Elvis Presley': 'Elvis', 'Rock Nacional': 'Nacional',
+  'Rock Britânico': 'Britânico', 'Rock Anos 70': 'Anos 70', 'Pesado': 'Pesado', 'Anos 90': 'Anos 90', 'Volta pra Casa': 'Volta pra Casa',
+  'Arena Rock': 'Arena Rock', 'Sextou Rock': 'Sextou Rock', 'Red Hot Chili Peppers': 'RHCP', 'Iron Maiden': 'Maiden' };
+const corDe = (titulo) => Object.values(G27.programas).find((x) => x.titulo === titulo)?.cor ?? '#555';
+const nomeCurto = (t) => { const b = t.replace(/^Especial /, ''); return CURTO[t] ?? CURTO[b] ?? b; };
+const minDe = (h) => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
+/** Quadro de segunda a sexta, das 6h às 23h30: uma coluna por dia, blocos na altura da duração */
+const quadroSemana = () => {
+  const DIAS = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'];
+  const ini = 6 * 60, fim = 23 * 60 + 30, topo = 300, alto = 860, px = alto / (fim - ini);
+  const x0 = 180, larg = (1080 - 70 - x0) / 5;
+  const y = (m) => topo + (m - ini) * px;
+  const horas = ['06:00', '09:00', '11:00', '12:00', '13:00', '15:00', '17:00', '19:00', '21:00', '23:00'];
+  let h = horas.map((t) => `<div style="position:absolute;left:84px;width:80px;top:${y(minDe(t)) - 2}px;font:700 24px SG;color:#a8a1b3;font-variant-numeric:tabular-nums">${t.slice(0, 2)}h</div>`).join('');
+  h += DIAS.map((d, i) => `<div style="position:absolute;left:${x0 + i * larg}px;width:${larg - 8}px;top:${topo - 50}px;text-align:center;font:800 24px Orbitron;letter-spacing:2px;color:${C.valvula}">${d.slice(0, 3).toUpperCase()}</div>`).join('');
+  DIAS.forEach((d, i) => {
+    for (const b of G27.grade[d]) {
+      let a = minDe(b.inicio), e = minDe(b.fim); if (e <= a) e += 1440;
+      if (e <= ini || a >= fim) continue;
+      a = Math.max(a, ini); e = Math.min(e, fim);
+      const hh = (e - a) * px, cor = corDe(b.programa), esp = b.programa.startsWith('Especial ') && b.programa !== 'Especial Elvis Presley';
+      h += `<div style="position:absolute;left:${x0 + i * larg}px;width:${larg - 8}px;top:${y(a) + 2}px;height:${hh - 4}px;border-radius:10px;background:linear-gradient(180deg,${cor}e6,${cor}99);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;text-align:center;padding:0 6px;overflow:hidden">
+<div style="font:700 ${esp ? 17 : hh < 60 ? 19 : 22}px/1.05 SG;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)">${esp ? '23h ' : ''}${nomeCurto(b.programa)}</div></div>`;
+    }
+  });
+  return h;
+};
+const tituloG27 = (rot, titulo) => `<div style="position:absolute;left:84px;top:92px">${rotulo(rot, 28)}
+<div style="font:800 64px Orbitron;letter-spacing:2px;margin-top:20px;color:${C.valvula}">${titulo}</div></div>`;
+const linhasDia = (dia) => G27.grade[dia].filter((b) => minDe(b.inicio) >= 360 && b.programa !== 'Madrugada Antena Rock').map((b) => [b.inicio, b.programa, G27.programas[b.chave].categoria, corDe(b.programa)]);
+/** Lista de programas com cor, nome e quando tocam */
+const listaProgramas = (rot, titulo, itens, alto = 118) => `${ondas(980, 160, 120, 70, 6, 0.06)}
+<div style="position:absolute;left:84px;right:84px;top:92px">${rotulo(rot, 28)}
+<div style="font:700 92px/1.02 SG;letter-spacing:-2px;margin-top:26px;color:${C.valvula}">${titulo}</div></div>
+<div style="position:absolute;left:84px;right:84px;bottom:240px">${itens.map(([t, q, cor]) => `<div style="display:flex;align-items:center;gap:28px;height:${alto}px;border-bottom:1px solid rgba(255,255,255,.08)">
+<div style="width:12px;height:${alto * 0.56}px;border-radius:6px;background:${cor};box-shadow:0 0 20px ${cor}"></div>
+<div style="flex:1"><div style="font:700 44px SG;color:${C.valvula}">${t}</div><div style="font:500 28px SG;color:#a8a1b3;margin-top:6px">${q}</div></div></div>`).join('')}</div>
+${rodapePost}`;
+/** Contagem regressiva para story */
+const contagem = (grande, linha1, linha2) => `${ondas(540, 980, 220, 100, 10, 0.08)}${topoStory}
+<div style="position:absolute;left:0;right:0;top:430px;text-align:center">${rotulo('Grade nova', 36)}</div>
+<div style="position:absolute;left:0;right:0;top:520px;display:flex;justify-content:center">${contorno(grande, grande.length > 3 ? 190 : 520, C.valvula, grande.length > 3 ? 'SG' : 'Orbitron', grande.length > 3 ? 700 : 800)}</div>
+<div style="position:absolute;left:90px;right:90px;top:${grande.length > 3 ? 760 : 1060}px;text-align:center;font:700 92px/1.04 SG;letter-spacing:-2px">${linha1}</div>
+<div style="position:absolute;left:110px;right:110px;top:${grande.length > 3 ? 980 : 1280}px;text-align:center;font:500 46px/1.3 SG;color:#d9d2e3">${linha2}</div>
+${espacoLink}${faixas(1.2, 'bottom:120px')}`;
+const S7 = '15-grade-2027';
+const G = (f, w, hh, html) => add(`${S7}/${f}.png`, w, hh, html);
+G('ter-29-post-grade-nova-2027', 1080, 1350, `${marcaCanto}${ondas(980, 160, 120, 70, 6, 0.06)}
+<div style="position:absolute;left:84px;top:96px;display:flex;align-items:center;gap:18px">${ponto(18)}${rotulo('A partir de 1º de janeiro', 30)}</div>
+<div style="position:absolute;left:70px;top:170px">${contorno('2027', 300, C.valvula, 'Orbitron', 800, 'letter-spacing:-6px')}</div>
+<div style="position:absolute;left:84px;right:84px;top:480px;font:700 118px/0.98 SG;letter-spacing:-4px">Grade nova na rádio.</div>
+<div style="position:absolute;left:84px;right:84px;top:740px;font:500 42px/1.35 SG;color:#d9d2e3">Seis programas novos e especiais trocando de noite.</div>
+<div style="position:absolute;left:84px;right:84px;top:900px;display:flex;gap:10px">${['Café com Rock', 'Rock Britânico', 'Anos 90', 'Volta pra Casa', 'Sextou Rock', 'Baile do Rock'].map((t) => `<div style="flex:1;height:14px;border-radius:7px;background:${corDe(t)}"></div>`).join('')}</div>
+${faixas(0.8, 'bottom:0;height:40px')}`);
+G('ter-29-story-faltam-3-dias', 1080, 1920, contagem('3', 'dias para a grade nova', 'Começa na sexta, 1º de janeiro, à meia-noite.'));
+G('qua-30-post-programas-novos', 1080, 1350, listaProgramas('Grade 2027', 'Programas novos', [
+  ['Café com Rock', 'Segunda a sexta, 6h', corDe('Café com Rock')], ['Rock Britânico', 'Segunda, terça e quinta', corDe('Rock Britânico')],
+  ['Anos 90', 'Terça, quarta, quinta e domingo', corDe('Anos 90')], ['Volta pra Casa', 'Segunda a sexta, 17h', corDe('Volta pra Casa')],
+  ['Sextou Rock', 'Sexta, 19h', corDe('Sextou Rock')], ['Baile do Rock', 'Sábado, 19h', corDe('Baile do Rock')]], 108));
+G('qua-30-story-enquete-cafe-baile', 1080, 1920, enquete('Café', 'Baile'));
+G('qui-31-post-especiais-23h-2027', 1080, 1350, agenda('Grade 2027', 'Especiais das 23h', [
+  ['Seg', 'Coldplay', '', corDe('Especial Coldplay')], ['Ter', 'Iron Maiden', '', corDe('Especial Iron Maiden')],
+  ['Qua', 'The Smiths', '', corDe('Especial The Smiths')], ['Qui', 'Red Hot Chili Peppers', '', corDe('Especial Red Hot Chili Peppers')],
+  ['Sex', 'Kiss', '', corDe('Especial Kiss')], ['Sáb', 'Queen', '', corDe('Especial Queen')], ['Dom', 'Black Sabbath', '', corDe('Especial Black Sabbath')]], 100));
+G('qui-31-story-amanha-grade-nova', 1080, 1920, contagem('AMANHÃ', 'tem grade nova', 'À meia-noite a programação de 2027 entra no ar.'));
+G('sex-01-post-grade-segunda-a-sexta', 1080, 1350, `${tituloG27('Grade 2027', 'SEGUNDA A SEXTA')}${quadroSemana()}${rodapePost}`);
+G('sex-01-story-no-ar-hoje', 1080, 1920, duasHoras('Hoje, sexta', ['6H', 'Café com Rock'], ['19H', 'Sextou Rock']));
+G('sab-02-post-grade-de-sabado', 1080, 1350, agenda('Grade 2027', 'Sábado', linhasDia('Sábado'), 92));
+G('sab-02-story-baile-e-queen', 1080, 1920, duasHoras('Hoje à noite', ['19H', 'Baile do Rock'], ['23H', 'Queen']));
+G('dom-03-post-grade-de-domingo', 1080, 1350, agenda('Grade 2027', 'Domingo', linhasDia('Domingo'), 92));
+G('dom-03-story-pesado-e-sabbath', 1080, 1920, duasHoras('Hoje à noite', ['20H', 'Pesado'], ['23H', 'Black Sabbath']));
+
 // ---------- Render ----------
 export { C, FONTES, marca, nome, nomeLinha, faixas, ondas, fundo, rotulo, ponto, icone, pagina, vinil, equalizador, contorno, pilula };
 if (PRINCIPAL) {

@@ -1,0 +1,792 @@
+{
+ "inicio": "2027-01-01",
+ "programas": {
+  "madrugada": {
+   "titulo": "Madrugada Antena Rock",
+   "categoria": "Rock",
+   "descricao": "Rotação geral com o acervo inteiro durante a madrugada.",
+   "cor": "#6d28d9",
+   "pastas": null
+  },
+  "mix": {
+   "titulo": "Antena Rock Mix",
+   "categoria": "Rock",
+   "descricao": "Rotação geral com o acervo inteiro.",
+   "cor": "#dc2626",
+   "pastas": null
+  },
+  "cafe": {
+   "titulo": "Café com Rock",
+   "categoria": "Classic Rock",
+   "descricao": "Clássicos internacionais e anos 70 para começar o dia.",
+   "cor": "#f59e0b",
+   "pastas": "Clássicos Internacionais|Rock Anos 70"
+  },
+  "ci": {
+   "titulo": "Clássicos Internacionais",
+   "categoria": "Classic Rock",
+   "descricao": "Clássicos do rock internacional.",
+   "cor": "#ea580c",
+   "pastas": "Clássicos Internacionais"
+  },
+  "r70": {
+   "titulo": "Rock Anos 70",
+   "categoria": "Rock / Anos 70",
+   "descricao": "Rock, punk e glam dos anos 70, com David Bowie.",
+   "cor": "#ca8a04",
+   "pastas": "Rock Anos 70|David Bowie"
+  },
+  "nac": {
+   "titulo": "Rock Nacional",
+   "categoria": "Rock Brasileiro",
+   "descricao": "Clássicos do rock brasileiro.",
+   "cor": "#16a34a",
+   "pastas": "Clássicos Nacionais"
+  },
+  "elvis": {
+   "titulo": "Especial Elvis Presley",
+   "categoria": "Rock and Roll",
+   "descricao": "Uma hora só de Elvis Presley, de segunda a sexta.",
+   "cor": "#be123c",
+   "pastas": "Elvis Presley"
+  },
+  "pesado": {
+   "titulo": "Pesado",
+   "categoria": "Heavy Metal",
+   "descricao": "Iron Maiden, Megadeth e Black Sabbath.",
+   "cor": "#475569",
+   "pastas": "Iron Maiden|Megadeth|Black Sabbath"
+  },
+  "arena": {
+   "titulo": "Arena Rock",
+   "categoria": "Hard Rock",
+   "descricao": "Kiss, Def Leppard e Queen.",
+   "cor": "#db2777",
+   "pastas": "Kiss|Def Leppard|Queen"
+  },
+  "brit": {
+   "titulo": "Rock Britânico",
+   "categoria": "Rock Britânico",
+   "descricao": "Queen, David Bowie, The Smiths, Coldplay e Def Leppard.",
+   "cor": "#2563eb",
+   "pastas": "Queen|David Bowie|The Smiths|Coldplay|Def Leppard"
+  },
+  "n90": {
+   "titulo": "Anos 90",
+   "categoria": "Grunge / Alternativo",
+   "descricao": "Alice In Chains, The Smashing Pumpkins e Red Hot Chili Peppers.",
+   "cor": "#0891b2",
+   "pastas": "Alice In Chains|The Smashing Pumpkins|Red Hot Chili Peppers"
+  },
+  "volta": {
+   "titulo": "Volta pra Casa",
+   "categoria": "Rock",
+   "descricao": "Clássicos e hard rock para a hora do trânsito.",
+   "cor": "#e11d48",
+   "pastas": "Clássicos Internacionais|Kiss|Def Leppard|Queen|Red Hot Chili Peppers"
+  },
+  "sextou": {
+   "titulo": "Sextou Rock",
+   "categoria": "Hard Rock / Punk",
+   "descricao": "Arena rock, Ramones e Red Hot Chili Peppers para abrir o fim de semana.",
+   "cor": "#c026d3",
+   "pastas": "Kiss|Def Leppard|Queen|Ramones|Red Hot Chili Peppers"
+  },
+  "baile": {
+   "titulo": "Baile do Rock",
+   "categoria": "Rock",
+   "descricao": "Elvis, anos 70 e hard rock para o sábado à noite.",
+   "cor": "#9333ea",
+   "pastas": "Elvis Presley|Rock Anos 70|Kiss|Queen|Ramones|Def Leppard"
+  },
+  "esp:Alice In Chains": {
+   "titulo": "Especial Alice In Chains",
+   "categoria": "Especial",
+   "descricao": "Meia hora só de Alice In Chains.",
+   "cor": "#3f6212",
+   "pastas": "Alice In Chains"
+  },
+  "esp:Black Sabbath": {
+   "titulo": "Especial Black Sabbath",
+   "categoria": "Especial",
+   "descricao": "Meia hora só de Black Sabbath.",
+   "cor": "#57534e",
+   "pastas": "Black Sabbath"
+  },
+  "esp:Coldplay": {
+   "titulo": "Especial Coldplay",
+   "categoria": "Especial",
+   "descricao": "Meia hora só de Coldplay.",
+   "cor": "#0369a1",
+   "pastas": "Coldplay"
+  },
+  "esp:David Bowie": {
+   "titulo": "Especial David Bowie",
+   "categoria": "Especial",
+   "descricao": "Meia hora só de David Bowie.",
+   "cor": "#b45309",
+   "pastas": "David Bowie"
+  },
+  "esp:Def Leppard": {
+   "titulo": "Especial Def Leppard",
+   "categoria": "Especial",
+   "descricao": "Meia hora só de Def Leppard.",
+   "cor": "#86198f",
+   "pastas": "Def Leppard"
+  },
+  "esp:Iron Maiden": {
+   "titulo": "Especial Iron Maiden",
+   "categoria": "Especial",
+   "descricao": "Meia hora só de Iron Maiden.",
+   "cor": "#1e293b",
+   "pastas": "Iron Maiden"
+  },
+  "esp:Kiss": {
+   "titulo": "Especial Kiss",
+   "categoria": "Especial",
+   "descricao": "Meia hora só de Kiss.",
+   "cor": "#9f1239",
+   "pastas": "Kiss"
+  },
+  "esp:Megadeth": {
+   "titulo": "Especial Megadeth",
+   "categoria": "Especial",
+   "descricao": "Meia hora só de Megadeth.",
+   "cor": "#334155",
+   "pastas": "Megadeth"
+  },
+  "esp:Queen": {
+   "titulo": "Especial Queen",
+   "categoria": "Especial",
+   "descricao": "Meia hora só de Queen.",
+   "cor": "#a16207",
+   "pastas": "Queen"
+  },
+  "esp:Ramones": {
+   "titulo": "Especial Ramones",
+   "categoria": "Especial",
+   "descricao": "Meia hora só de Ramones.",
+   "cor": "#15803d",
+   "pastas": "Ramones"
+  },
+  "esp:Red Hot Chili Peppers": {
+   "titulo": "Especial Red Hot Chili Peppers",
+   "categoria": "Especial",
+   "descricao": "Meia hora só de Red Hot Chili Peppers.",
+   "cor": "#c2410c",
+   "pastas": "Red Hot Chili Peppers"
+  },
+  "esp:The Smashing Pumpkins": {
+   "titulo": "Especial The Smashing Pumpkins",
+   "categoria": "Especial",
+   "descricao": "Meia hora só de The Smashing Pumpkins.",
+   "cor": "#0e7490",
+   "pastas": "The Smashing Pumpkins"
+  },
+  "esp:The Smiths": {
+   "titulo": "Especial The Smiths",
+   "categoria": "Especial",
+   "descricao": "Meia hora só de The Smiths.",
+   "cor": "#4338ca",
+   "pastas": "The Smiths"
+  }
+ },
+ "grade": {
+  "Domingo": [
+   {
+    "inicio": "01:00",
+    "fim": "01:30",
+    "programa": "Especial David Bowie",
+    "chave": "esp:David Bowie"
+   },
+   {
+    "inicio": "01:30",
+    "fim": "04:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   },
+   {
+    "inicio": "04:00",
+    "fim": "04:30",
+    "programa": "Especial Megadeth",
+    "chave": "esp:Megadeth"
+   },
+   {
+    "inicio": "04:30",
+    "fim": "06:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   },
+   {
+    "inicio": "06:00",
+    "fim": "10:00",
+    "programa": "Clássicos Internacionais",
+    "chave": "ci"
+   },
+   {
+    "inicio": "10:00",
+    "fim": "12:00",
+    "programa": "Anos 90",
+    "chave": "n90"
+   },
+   {
+    "inicio": "12:00",
+    "fim": "13:00",
+    "programa": "Rock Nacional",
+    "chave": "nac"
+   },
+   {
+    "inicio": "13:00",
+    "fim": "17:00",
+    "programa": "Antena Rock Mix",
+    "chave": "mix"
+   },
+   {
+    "inicio": "17:00",
+    "fim": "20:00",
+    "programa": "Rock Anos 70",
+    "chave": "r70"
+   },
+   {
+    "inicio": "20:00",
+    "fim": "23:00",
+    "programa": "Pesado",
+    "chave": "pesado"
+   },
+   {
+    "inicio": "23:00",
+    "fim": "23:30",
+    "programa": "Especial Black Sabbath",
+    "chave": "esp:Black Sabbath"
+   },
+   {
+    "inicio": "23:30",
+    "fim": "01:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   }
+  ],
+  "Segunda": [
+   {
+    "inicio": "01:00",
+    "fim": "01:30",
+    "programa": "Especial Alice In Chains",
+    "chave": "esp:Alice In Chains"
+   },
+   {
+    "inicio": "01:30",
+    "fim": "04:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   },
+   {
+    "inicio": "04:00",
+    "fim": "04:30",
+    "programa": "Especial Def Leppard",
+    "chave": "esp:Def Leppard"
+   },
+   {
+    "inicio": "04:30",
+    "fim": "06:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   },
+   {
+    "inicio": "06:00",
+    "fim": "09:00",
+    "programa": "Café com Rock",
+    "chave": "cafe"
+   },
+   {
+    "inicio": "09:00",
+    "fim": "11:00",
+    "programa": "Antena Rock Mix",
+    "chave": "mix"
+   },
+   {
+    "inicio": "11:00",
+    "fim": "12:00",
+    "programa": "Especial Elvis Presley",
+    "chave": "elvis"
+   },
+   {
+    "inicio": "12:00",
+    "fim": "13:00",
+    "programa": "Rock Nacional",
+    "chave": "nac"
+   },
+   {
+    "inicio": "13:00",
+    "fim": "15:00",
+    "programa": "Rock Anos 70",
+    "chave": "r70"
+   },
+   {
+    "inicio": "15:00",
+    "fim": "17:00",
+    "programa": "Rock Britânico",
+    "chave": "brit"
+   },
+   {
+    "inicio": "17:00",
+    "fim": "19:00",
+    "programa": "Volta pra Casa",
+    "chave": "volta"
+   },
+   {
+    "inicio": "19:00",
+    "fim": "21:00",
+    "programa": "Arena Rock",
+    "chave": "arena"
+   },
+   {
+    "inicio": "21:00",
+    "fim": "23:00",
+    "programa": "Antena Rock Mix",
+    "chave": "mix"
+   },
+   {
+    "inicio": "23:00",
+    "fim": "23:30",
+    "programa": "Especial Coldplay",
+    "chave": "esp:Coldplay"
+   },
+   {
+    "inicio": "23:30",
+    "fim": "01:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   }
+  ],
+  "Terça": [
+   {
+    "inicio": "01:00",
+    "fim": "01:30",
+    "programa": "Especial Ramones",
+    "chave": "esp:Ramones"
+   },
+   {
+    "inicio": "01:30",
+    "fim": "04:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   },
+   {
+    "inicio": "04:00",
+    "fim": "04:30",
+    "programa": "Especial The Smashing Pumpkins",
+    "chave": "esp:The Smashing Pumpkins"
+   },
+   {
+    "inicio": "04:30",
+    "fim": "06:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   },
+   {
+    "inicio": "06:00",
+    "fim": "09:00",
+    "programa": "Café com Rock",
+    "chave": "cafe"
+   },
+   {
+    "inicio": "09:00",
+    "fim": "11:00",
+    "programa": "Antena Rock Mix",
+    "chave": "mix"
+   },
+   {
+    "inicio": "11:00",
+    "fim": "12:00",
+    "programa": "Especial Elvis Presley",
+    "chave": "elvis"
+   },
+   {
+    "inicio": "12:00",
+    "fim": "15:00",
+    "programa": "Rock Britânico",
+    "chave": "brit"
+   },
+   {
+    "inicio": "15:00",
+    "fim": "17:00",
+    "programa": "Pesado",
+    "chave": "pesado"
+   },
+   {
+    "inicio": "17:00",
+    "fim": "19:00",
+    "programa": "Volta pra Casa",
+    "chave": "volta"
+   },
+   {
+    "inicio": "19:00",
+    "fim": "21:00",
+    "programa": "Anos 90",
+    "chave": "n90"
+   },
+   {
+    "inicio": "21:00",
+    "fim": "23:00",
+    "programa": "Antena Rock Mix",
+    "chave": "mix"
+   },
+   {
+    "inicio": "23:00",
+    "fim": "23:30",
+    "programa": "Especial Iron Maiden",
+    "chave": "esp:Iron Maiden"
+   },
+   {
+    "inicio": "23:30",
+    "fim": "01:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   }
+  ],
+  "Quarta": [
+   {
+    "inicio": "01:00",
+    "fim": "01:30",
+    "programa": "Especial Megadeth",
+    "chave": "esp:Megadeth"
+   },
+   {
+    "inicio": "01:30",
+    "fim": "04:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   },
+   {
+    "inicio": "04:00",
+    "fim": "04:30",
+    "programa": "Especial David Bowie",
+    "chave": "esp:David Bowie"
+   },
+   {
+    "inicio": "04:30",
+    "fim": "06:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   },
+   {
+    "inicio": "06:00",
+    "fim": "09:00",
+    "programa": "Café com Rock",
+    "chave": "cafe"
+   },
+   {
+    "inicio": "09:00",
+    "fim": "11:00",
+    "programa": "Antena Rock Mix",
+    "chave": "mix"
+   },
+   {
+    "inicio": "11:00",
+    "fim": "12:00",
+    "programa": "Especial Elvis Presley",
+    "chave": "elvis"
+   },
+   {
+    "inicio": "12:00",
+    "fim": "13:00",
+    "programa": "Rock Nacional",
+    "chave": "nac"
+   },
+   {
+    "inicio": "13:00",
+    "fim": "15:00",
+    "programa": "Rock Anos 70",
+    "chave": "r70"
+   },
+   {
+    "inicio": "15:00",
+    "fim": "17:00",
+    "programa": "Anos 90",
+    "chave": "n90"
+   },
+   {
+    "inicio": "17:00",
+    "fim": "19:00",
+    "programa": "Volta pra Casa",
+    "chave": "volta"
+   },
+   {
+    "inicio": "19:00",
+    "fim": "21:00",
+    "programa": "Pesado",
+    "chave": "pesado"
+   },
+   {
+    "inicio": "21:00",
+    "fim": "23:00",
+    "programa": "Antena Rock Mix",
+    "chave": "mix"
+   },
+   {
+    "inicio": "23:00",
+    "fim": "23:30",
+    "programa": "Especial The Smiths",
+    "chave": "esp:The Smiths"
+   },
+   {
+    "inicio": "23:30",
+    "fim": "01:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   }
+  ],
+  "Quinta": [
+   {
+    "inicio": "01:00",
+    "fim": "01:30",
+    "programa": "Especial Def Leppard",
+    "chave": "esp:Def Leppard"
+   },
+   {
+    "inicio": "01:30",
+    "fim": "04:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   },
+   {
+    "inicio": "04:00",
+    "fim": "04:30",
+    "programa": "Especial Alice In Chains",
+    "chave": "esp:Alice In Chains"
+   },
+   {
+    "inicio": "04:30",
+    "fim": "06:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   },
+   {
+    "inicio": "06:00",
+    "fim": "09:00",
+    "programa": "Café com Rock",
+    "chave": "cafe"
+   },
+   {
+    "inicio": "09:00",
+    "fim": "11:00",
+    "programa": "Antena Rock Mix",
+    "chave": "mix"
+   },
+   {
+    "inicio": "11:00",
+    "fim": "12:00",
+    "programa": "Especial Elvis Presley",
+    "chave": "elvis"
+   },
+   {
+    "inicio": "12:00",
+    "fim": "15:00",
+    "programa": "Rock Britânico",
+    "chave": "brit"
+   },
+   {
+    "inicio": "15:00",
+    "fim": "17:00",
+    "programa": "Anos 90",
+    "chave": "n90"
+   },
+   {
+    "inicio": "17:00",
+    "fim": "19:00",
+    "programa": "Volta pra Casa",
+    "chave": "volta"
+   },
+   {
+    "inicio": "19:00",
+    "fim": "21:00",
+    "programa": "Arena Rock",
+    "chave": "arena"
+   },
+   {
+    "inicio": "21:00",
+    "fim": "23:00",
+    "programa": "Antena Rock Mix",
+    "chave": "mix"
+   },
+   {
+    "inicio": "23:00",
+    "fim": "23:30",
+    "programa": "Especial Red Hot Chili Peppers",
+    "chave": "esp:Red Hot Chili Peppers"
+   },
+   {
+    "inicio": "23:30",
+    "fim": "01:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   }
+  ],
+  "Sexta": [
+   {
+    "inicio": "01:00",
+    "fim": "01:30",
+    "programa": "Especial The Smashing Pumpkins",
+    "chave": "esp:The Smashing Pumpkins"
+   },
+   {
+    "inicio": "01:30",
+    "fim": "04:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   },
+   {
+    "inicio": "04:00",
+    "fim": "04:30",
+    "programa": "Especial The Smiths",
+    "chave": "esp:The Smiths"
+   },
+   {
+    "inicio": "04:30",
+    "fim": "06:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   },
+   {
+    "inicio": "06:00",
+    "fim": "09:00",
+    "programa": "Café com Rock",
+    "chave": "cafe"
+   },
+   {
+    "inicio": "09:00",
+    "fim": "11:00",
+    "programa": "Antena Rock Mix",
+    "chave": "mix"
+   },
+   {
+    "inicio": "11:00",
+    "fim": "12:00",
+    "programa": "Especial Elvis Presley",
+    "chave": "elvis"
+   },
+   {
+    "inicio": "12:00",
+    "fim": "13:00",
+    "programa": "Rock Nacional",
+    "chave": "nac"
+   },
+   {
+    "inicio": "13:00",
+    "fim": "15:00",
+    "programa": "Rock Anos 70",
+    "chave": "r70"
+   },
+   {
+    "inicio": "15:00",
+    "fim": "17:00",
+    "programa": "Pesado",
+    "chave": "pesado"
+   },
+   {
+    "inicio": "17:00",
+    "fim": "19:00",
+    "programa": "Volta pra Casa",
+    "chave": "volta"
+   },
+   {
+    "inicio": "19:00",
+    "fim": "22:00",
+    "programa": "Sextou Rock",
+    "chave": "sextou"
+   },
+   {
+    "inicio": "22:00",
+    "fim": "23:00",
+    "programa": "Antena Rock Mix",
+    "chave": "mix"
+   },
+   {
+    "inicio": "23:00",
+    "fim": "23:30",
+    "programa": "Especial Kiss",
+    "chave": "esp:Kiss"
+   },
+   {
+    "inicio": "23:30",
+    "fim": "01:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   }
+  ],
+  "Sábado": [
+   {
+    "inicio": "01:00",
+    "fim": "01:30",
+    "programa": "Especial Ramones",
+    "chave": "esp:Ramones"
+   },
+   {
+    "inicio": "01:30",
+    "fim": "04:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   },
+   {
+    "inicio": "04:00",
+    "fim": "04:30",
+    "programa": "Especial Black Sabbath",
+    "chave": "esp:Black Sabbath"
+   },
+   {
+    "inicio": "04:30",
+    "fim": "06:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   },
+   {
+    "inicio": "06:00",
+    "fim": "09:00",
+    "programa": "Clássicos Internacionais",
+    "chave": "ci"
+   },
+   {
+    "inicio": "09:00",
+    "fim": "12:00",
+    "programa": "Rock Anos 70",
+    "chave": "r70"
+   },
+   {
+    "inicio": "12:00",
+    "fim": "13:00",
+    "programa": "Rock Nacional",
+    "chave": "nac"
+   },
+   {
+    "inicio": "13:00",
+    "fim": "16:00",
+    "programa": "Pesado",
+    "chave": "pesado"
+   },
+   {
+    "inicio": "16:00",
+    "fim": "19:00",
+    "programa": "Arena Rock",
+    "chave": "arena"
+   },
+   {
+    "inicio": "19:00",
+    "fim": "23:00",
+    "programa": "Baile do Rock",
+    "chave": "baile"
+   },
+   {
+    "inicio": "23:00",
+    "fim": "23:30",
+    "programa": "Especial Queen",
+    "chave": "esp:Queen"
+   },
+   {
+    "inicio": "23:30",
+    "fim": "01:00",
+    "programa": "Madrugada Antena Rock",
+    "chave": "madrugada"
+   }
+  ]
+ }
+}
