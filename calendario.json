@@ -2,6 +2,175 @@
  "versao": 1,
  "semanas": [
   {
+   "id": "grade-2027",
+   "titulo": "Grade 2027: 29/12 a 3/1",
+   "ritmo": "1 post e 1 story por dia, divulgando a grade nova",
+   "pasta": "s7/",
+   "comSom": false,
+   "fim": "noite de domingo, 3 de janeiro",
+   "zip": "antena-rock-grade-2027.zip",
+   "dias": [
+    {
+     "sem": "Terça",
+     "n": 29,
+     "m": 12,
+     "fato": "Faltam 3 dias"
+    },
+    {
+     "sem": "Quarta",
+     "n": 30,
+     "m": 12,
+     "fato": null
+    },
+    {
+     "sem": "Quinta",
+     "n": 31,
+     "m": 12,
+     "fato": "Véspera da grade nova"
+    },
+    {
+     "sem": "Sexta",
+     "n": 1,
+     "m": 1,
+     "fato": "Grade 2027 no ar"
+    },
+    {
+     "sem": "Sábado",
+     "n": 2,
+     "m": 1,
+     "fato": "Primeiro Baile do Rock"
+    },
+    {
+     "sem": "Domingo",
+     "n": 3,
+     "m": 1,
+     "fato": null
+    }
+   ],
+   "pecas": [
+    {
+     "dia": 29,
+     "tipo": "p1",
+     "hora": "12h",
+     "tema": "Grade nova em 2027",
+     "arq": "ter-29-post-grade-nova-2027",
+     "legenda": "A grade da Antena Rock muda em 1º de janeiro 📻\n\nSão seis programas novos espalhados pela semana, e os especiais das 23h trocam de noite. A troca acontece sozinha, à meia-noite da virada.\n\nNos próximos dias a gente mostra tudo por aqui. Salva o post para não perder.\n\n🔗 A programação completa fica em www.antenarock.com.br",
+     "tags": "#GradeNova #Programacao2027 #RadioOnline #AntenaRock",
+     "nota": null
+    },
+    {
+     "dia": 29,
+     "tipo": "st",
+     "hora": "19h",
+     "tema": "Faltam 3 dias",
+     "arq": "ter-29-story-faltam-3-dias",
+     "legenda": "Texto opcional no story: \"Contagem regressiva ligada.\"",
+     "tags": null,
+     "nota": "Cole o adesivo de contagem regressiva do Instagram para 1º de janeiro, 00:00, e o adesivo de link para antenarock.com.br."
+    },
+    {
+     "dia": 30,
+     "tipo": "p1",
+     "hora": "12h",
+     "tema": "Programas novos de 2027",
+     "arq": "qua-30-post-programas-novos",
+     "legenda": "Seis programas novos chegam com a grade de 2027 🎸\n\nCafé com Rock abre a manhã, de segunda a sexta, às 6h. Volta pra Casa acompanha o trânsito às 17h. Rock Britânico e Anos 90 se revezam nas tardes e noites da semana. Sexta às 19h tem Sextou Rock, e o sábado fecha com o Baile do Rock, também às 19h.\n\nQual deles você vai ouvir primeiro? Conta aqui.\n\n🔗 Saiba mais em www.antenarock.com.br",
+     "tags": "#GradeNova #CafeComRock #BaileDoRock #AntenaRock",
+     "nota": null
+    },
+    {
+     "dia": 30,
+     "tipo": "st",
+     "hora": "19h",
+     "tema": "Enquete: Café × Baile",
+     "arq": "qua-30-story-enquete-cafe-baile",
+     "legenda": "Adesivo de enquete: \"Qual programa novo você quer ouvir primeiro?\"\nOpções: Café com Rock e Baile do Rock.",
+     "tags": null,
+     "nota": "Cole o adesivo de enquete em cima do VS e o adesivo de link para antenarock.com.br."
+    },
+    {
+     "dia": 31,
+     "tipo": "p1",
+     "hora": "12h",
+     "tema": "Especiais das 23h em 2027",
+     "arq": "qui-31-post-especiais-23h-2027",
+     "legenda": "Os especiais das 23h mudam de noite em 2027 🌙\n\nSegunda tem Coldplay, terça Iron Maiden e quarta The Smiths. Quinta é de Red Hot Chili Peppers, sexta de Kiss, sábado de Queen, e o domingo fecha com Black Sabbath. Cada um dura meia hora.\n\nSalva para lembrar a noite da sua banda.\n\n🔗 A grade inteira está em www.antenarock.com.br",
+     "tags": "#Especiais #Programacao2027 #Rock #AntenaRock",
+     "nota": null
+    },
+    {
+     "dia": 31,
+     "tipo": "st",
+     "hora": "18h",
+     "tema": "Amanhã tem grade nova",
+     "arq": "qui-31-story-amanha-grade-nova",
+     "legenda": "Texto opcional no story: \"Feliz ano novo com rock.\"",
+     "tags": null,
+     "nota": "Cole o adesivo de link para antenarock.com.br. Se quiser, repita o adesivo de contagem regressiva."
+    },
+    {
+     "dia": 1,
+     "tipo": "p1",
+     "hora": "10h",
+     "tema": "Grade de segunda a sexta",
+     "arq": "sex-01-post-grade-segunda-a-sexta",
+     "legenda": "A grade de 2027 já está no ar 🤘\n\nDe segunda a sexta, a manhã começa com Café com Rock às 6h. Elvis segue às 11h, e às 17h entra o Volta pra Casa. A tarde e a noite mudam a cada dia: Rock Britânico, Pesado, Anos 90 e Arena Rock se revezam, e a sexta à noite é do Sextou Rock.\n\nSalva a grade e marca quem ouve a rádio com você.\n\n🔗 Veja o horário de cada programa em www.antenarock.com.br",
+     "tags": "#GradeNova #Programacao2027 #RadioOnline #AntenaRock",
+     "nota": null
+    },
+    {
+     "dia": 1,
+     "tipo": "st",
+     "hora": "8h",
+     "tema": "No ar hoje: Café com Rock e Sextou Rock",
+     "arq": "sex-01-story-no-ar-hoje",
+     "legenda": "Texto opcional no story: \"Primeiro dia da grade nova.\"",
+     "tags": null,
+     "nota": "Cole o adesivo de link para antenarock.com.br logo abaixo do botão Ouça ao vivo."
+    },
+    {
+     "dia": 2,
+     "tipo": "p1",
+     "hora": "10h",
+     "tema": "Grade de sábado",
+     "arq": "sab-02-post-grade-de-sabado",
+     "legenda": "O sábado da grade nova 📌\n\n6h Clássicos Internacionais, 9h Rock Anos 70, 12h Rock Nacional, 13h Pesado e 16h Arena Rock. Às 19h começa o Baile do Rock, e às 23h tem especial do Queen.\n\nQual horário é o seu? Comenta aí.\n\n🔗 A programação completa está em www.antenarock.com.br",
+     "tags": "#Sabado #BaileDoRock #Programacao2027 #AntenaRock",
+     "nota": null
+    },
+    {
+     "dia": 2,
+     "tipo": "st",
+     "hora": "17h",
+     "tema": "Baile do Rock 19h e Queen 23h",
+     "arq": "sab-02-story-baile-e-queen",
+     "legenda": "Texto opcional no story: \"Primeiro Baile do Rock é hoje.\"",
+     "tags": null,
+     "nota": "Cole o adesivo de link para antenarock.com.br logo abaixo do botão Ouça ao vivo."
+    },
+    {
+     "dia": 3,
+     "tipo": "p1",
+     "hora": "10h",
+     "tema": "Grade de domingo",
+     "arq": "dom-03-post-grade-de-domingo",
+     "legenda": "O domingo da grade nova ☀️\n\n6h Clássicos Internacionais, 10h Anos 90, 12h Rock Nacional, 13h Antena Rock Mix e 17h Rock Anos 70. A noite tem Pesado às 20h e especial do Black Sabbath às 23h.\n\nSalva para o próximo domingo.\n\n🔗 Ouça ao vivo em www.antenarock.com.br",
+     "tags": "#Domingo #Pesado #Programacao2027 #AntenaRock",
+     "nota": null
+    },
+    {
+     "dia": 3,
+     "tipo": "st",
+     "hora": "17h",
+     "tema": "Pesado 20h e Black Sabbath 23h",
+     "arq": "dom-03-story-pesado-e-sabbath",
+     "legenda": "Texto opcional no story: \"Domingo com peso.\"",
+     "tags": null,
+     "nota": "Cole o adesivo de link para antenarock.com.br logo abaixo do botão Ouça ao vivo."
+    }
+   ]
+  },
+  {
    "id": "dezembro-14-a-20",
    "titulo": "14 a 20 de dezembro",
    "ritmo": "1 post, 1 reels com música e 1 story por dia",
@@ -1680,7 +1849,31 @@
   "img/mini/dom-22-post-2-pesado.webp": "5d2aaa1fd5da",
   "img/full/dom-22-post-2-pesado.jpg": "1c2a90bff730",
   "img/mini/dom-22-story-domingo-pesado.webp": "9e43a53e9c9e",
-  "img/full/dom-22-story-domingo-pesado.jpg": "d0096c41591d"
+  "img/full/dom-22-story-domingo-pesado.jpg": "d0096c41591d",
+  "img/s7/mini/ter-29-post-grade-nova-2027.webp": "e8a5276b7456",
+  "img/s7/full/ter-29-post-grade-nova-2027.jpg": "200b6dbe934c",
+  "img/s7/mini/ter-29-story-faltam-3-dias.webp": "927d4ea69a31",
+  "img/s7/full/ter-29-story-faltam-3-dias.jpg": "0d5ab5db9999",
+  "img/s7/mini/qua-30-post-programas-novos.webp": "de39a8f5a309",
+  "img/s7/full/qua-30-post-programas-novos.jpg": "218108ce11e6",
+  "img/s7/mini/qua-30-story-enquete-cafe-baile.webp": "faaccd34a125",
+  "img/s7/full/qua-30-story-enquete-cafe-baile.jpg": "ebb6524fb9e0",
+  "img/s7/mini/qui-31-post-especiais-23h-2027.webp": "56c99f3f2c46",
+  "img/s7/full/qui-31-post-especiais-23h-2027.jpg": "9b06b8a75213",
+  "img/s7/mini/qui-31-story-amanha-grade-nova.webp": "b4a1bb05483a",
+  "img/s7/full/qui-31-story-amanha-grade-nova.jpg": "c74c9a0149cb",
+  "img/s7/mini/sex-01-post-grade-segunda-a-sexta.webp": "121b502519c5",
+  "img/s7/full/sex-01-post-grade-segunda-a-sexta.jpg": "ea514c5d1ed5",
+  "img/s7/mini/sex-01-story-no-ar-hoje.webp": "2a4ac47e1080",
+  "img/s7/full/sex-01-story-no-ar-hoje.jpg": "8dabdc5997ee",
+  "img/s7/mini/sab-02-post-grade-de-sabado.webp": "b653d166efee",
+  "img/s7/full/sab-02-post-grade-de-sabado.jpg": "94e170512763",
+  "img/s7/mini/sab-02-story-baile-e-queen.webp": "d37c5f101eb0",
+  "img/s7/full/sab-02-story-baile-e-queen.jpg": "2393eeeeb491",
+  "img/s7/mini/dom-03-post-grade-de-domingo.webp": "9a07bfce54a4",
+  "img/s7/full/dom-03-post-grade-de-domingo.jpg": "0835f3083eed",
+  "img/s7/mini/dom-03-story-pesado-e-sabbath.webp": "1c5092d73c31",
+  "img/s7/full/dom-03-story-pesado-e-sabbath.jpg": "9a7283470846"
  },
- "atualizado_em": "2026-12-14T13:36:56+00:00"
+ "atualizado_em": "2026-12-28T13:24:31+00:00"
 }
